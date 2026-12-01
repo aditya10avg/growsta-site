@@ -49,7 +49,7 @@ const jsonLd = {
       description: site.description,
       provider: { "@id": `${site.url}/#org` },
       areaServed: site.areaServed.map((name) => ({ "@type": "Country", name })),
-      audience: { "@type": "BusinessAudience", audienceType: "Small and mid-sized, owner-led businesses" },
+      audience: { "@type": "BusinessAudience", audienceType: "Owner-led small and mid-sized businesses that depend on enquiries and bookings: clinics and healthcare, salons and wellness, education, real estate, home services, professional services and manufacturers" },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Growsta plans (India)",
@@ -95,13 +95,13 @@ export default function Home() {
       <main id="main" className="flex-1">
         <Hero />
         <Pains />
+        <WhoFor />
         <HowItWorks />
         <Modules />
         <Week />
         <Compare />
         <Trust />
         <Pricing />
-        <WhoFor />
         <Faq />
         <FinalCta />
       </main>

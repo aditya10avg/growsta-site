@@ -1,18 +1,12 @@
 import type { ReactNode } from "react";
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-6xl px-5 sm:px-8 ${className}`}>{children}</div>;
+  return <div className={`mx-auto w-full max-w-[1160px] px-5 sm:px-8 ${className}`}>{children}</div>;
 }
 
 export function Eyebrow({ children, tone = "light" }: { children: ReactNode; tone?: "light" | "dark" }) {
   return (
-    <p
-      className={`text-xs font-semibold uppercase tracking-[0.18em] ${
-        tone === "dark" ? "text-saffron" : "text-clay"
-      }`}
-    >
-      {children}
-    </p>
+    <p className={`t-small text-[13px] font-semibold ${tone === "dark" ? "text-signal" : "text-accent"}`}>{children}</p>
   );
 }
 
@@ -22,28 +16,42 @@ export function SectionHeading({
   lead,
   tone = "light",
   id,
+  align = "left",
+  className = "",
 }: {
-  eyebrow: string;
+  eyebrow?: ReactNode;
   title: ReactNode;
   lead?: ReactNode;
   tone?: "light" | "dark";
   id?: string;
+  align?: "left" | "center";
+  className?: string;
 }) {
   return (
-    <div className="max-w-2xl">
-      <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
+    <div className={`${align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl"} ${className}`}>
+      {eyebrow ? <Eyebrow tone={tone}>{eyebrow}</Eyebrow> : null}
       <h2
         id={id}
-        className={`display mt-4 text-4xl leading-[1.08] font-medium sm:text-5xl ${
-          tone === "dark" ? "text-paper" : "text-ink"
-        }`}
+        className={`t-h2 mt-3 text-[2.125rem] sm:text-[2.75rem] lg:text-[3.25rem] ${tone === "dark" ? "text-white" : "text-ink"}`}
       >
         {title}
       </h2>
       {lead ? (
-        <p className={`mt-5 text-lg leading-relaxed ${tone === "dark" ? "text-mint" : "text-muted"}`}>{lead}</p>
+        <p
+          className={`mt-5 text-[1.0625rem] leading-relaxed sm:text-lg ${tone === "dark" ? "text-night-muted" : "text-muted"} ${align === "center" ? "mx-auto max-w-2xl" : "max-w-2xl"}`}
+        >
+          {lead}
+        </p>
       ) : null}
     </div>
+  );
+}
+
+export function Arrow({ className = "size-4" }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" className={className} fill="none" stroke="currentColor" strokeWidth="1.8">
+      <path d="M3 8h10M9 4l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }
 
@@ -55,36 +63,37 @@ export function ButtonLink({
 }: {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "secondary" | "onDark";
+  variant?: "primary" | "secondary" | "onDark" | "ghostDark";
   className?: string;
 }) {
   const styles = {
-    primary: "bg-forest text-paper hover:bg-forest-deep",
-    secondary: "border border-ink/20 text-ink hover:border-ink/50 hover:bg-card",
-    onDark: "bg-saffron text-ink hover:bg-[#f2b85e]",
+    primary: "bg-ink text-white hover:bg-[#2a2b30]",
+    secondary: "bg-surface text-ink hover:bg-line",
+    onDark: "bg-white text-night hover:bg-accent-soft",
+    ghostDark: "bg-white/10 text-white hover:bg-white/20",
   }[variant];
   return (
     <a
       href={href}
-      className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-base font-semibold transition-colors ${styles} ${className}`}
+      className={`press group inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold ${styles} ${className}`}
     >
       {children}
     </a>
   );
 }
 
-export function Arrow() {
+export function Check({ className = "text-accent" }: { className?: string }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M4 10h12M11 5l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
+    <svg aria-hidden="true" viewBox="0 0 20 20" className={`size-5 shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M4.5 10.5l3.5 3.5 7.5-8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-export function Check({ className = "text-forest" }: { className?: string }) {
+export function Cross({ className = "text-muted" }: { className?: string }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" className={`size-5 shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="2.2">
-      <path d="M4.5 10.5l3.5 3.5 7.5-8" strokeLinecap="round" strokeLinejoin="round" />
+    <svg aria-hidden="true" viewBox="0 0 20 20" className={`size-5 shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M6 6l8 8M14 6l-8 8" strokeLinecap="round" />
     </svg>
   );
 }
@@ -97,7 +106,7 @@ export function Dash() {
   );
 }
 
-// Simple line icons, 24px grid, stroke inherits colour.
+// Line icons on a 24px grid; stroke inherits colour.
 const iconPaths: Record<string, ReactNode> = {
   search: (
     <>
@@ -105,7 +114,6 @@ const iconPaths: Record<string, ReactNode> = {
       <path d="M16 16l4.5 4.5" />
     </>
   ),
-  spark: <path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3" />,
   pen: (
     <>
       <path d="M4 20l4-1 11-11-3-3L5 16l-1 4z" />
@@ -151,9 +159,42 @@ const iconPaths: Record<string, ReactNode> = {
       <path d="M4 21c1-4.5 4.5-7 8-7s7 2.5 8 7" />
     </>
   ),
+  star: <path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" />,
+  bell: (
+    <>
+      <path d="M6 16V11a6 6 0 0112 0v5l2 2H4z" />
+      <path d="M10 20a2 2 0 004 0" />
+    </>
+  ),
+  heart: <path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" />,
+  book: (
+    <>
+      <path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5z" />
+      <path d="M4 19a2 2 0 012-2h13" />
+    </>
+  ),
+  home: (
+    <>
+      <path d="M4 11l8-7 8 7v9H4z" />
+      <path d="M10 20v-5h4v5" />
+    </>
+  ),
+  briefcase: (
+    <>
+      <rect x="3" y="7" width="18" height="13" rx="2" />
+      <path d="M9 7V5h6v2M3 12h18" />
+    </>
+  ),
+  factory: (
+    <>
+      <path d="M3 20V10l5 3V10l5 3V6h5l1 14z" />
+      <path d="M3 20h18" />
+    </>
+  ),
+  sparkle: <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" />,
 };
 
-export function Icon({ name, className = "size-6" }: { name: keyof typeof iconPaths | string; className?: string }) {
+export function Icon({ name, className = "size-6" }: { name: string; className?: string }) {
   return (
     <svg
       aria-hidden="true"
@@ -161,7 +202,7 @@ export function Icon({ name, className = "size-6" }: { name: keyof typeof iconPa
       className={className}
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.7"
+      strokeWidth="1.6"
       strokeLinecap="round"
       strokeLinejoin="round"
     >
@@ -172,13 +213,19 @@ export function Icon({ name, className = "size-6" }: { name: keyof typeof iconPa
 
 export function Logo({ tone = "light" }: { tone?: "light" | "dark" }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${tone === "dark" ? "text-paper" : "text-ink"}`}>
-      <svg aria-hidden="true" viewBox="0 0 64 64" className="size-8">
-        <rect width="64" height="64" rx="16" fill="#1d3b2e" />
-        <path d="M18 44 L28 32 L36 38 L47 22" fill="none" stroke="#e9a948" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="47" cy="22" r="4.5" fill="#f6f1e7" />
+    <span className={`inline-flex items-center gap-2.5 ${tone === "dark" ? "text-white" : "text-ink"}`}>
+      <svg aria-hidden="true" viewBox="0 0 32 32" className="size-7">
+        <rect width="32" height="32" rx="8" fill={tone === "dark" ? "#ffffff" : "#111113"} />
+        <path
+          d="M8.5 21l4.75-5 3.75 3 6.5-8"
+          fill="none"
+          stroke={tone === "dark" ? "#0b6b4f" : "#63d3a6"}
+          strokeWidth="2.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </svg>
-      <span className="display text-2xl font-semibold">Growsta</span>
+      <span className="text-[1.2rem] font-semibold tracking-[-0.02em]">Growsta</span>
     </span>
   );
 }

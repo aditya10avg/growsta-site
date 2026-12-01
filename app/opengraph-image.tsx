@@ -14,8 +14,8 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#1d3b2e",
-          color: "#f6f1e7",
+          background: "#0d100f",
+          color: "#ffffff",
           padding: "72px 80px",
         }}
       >
@@ -25,7 +25,7 @@ export default function OpengraphImage() {
               width: 56,
               height: 56,
               borderRadius: 14,
-              background: "#e9a948",
+              background: "#63d3a6",
               display: "flex",
             }}
           />
@@ -35,11 +35,11 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 76, lineHeight: 1.05, fontWeight: 700, maxWidth: 980 }}>
             Get found. Get the enquiry. Get the customer back.
           </div>
-          <div style={{ fontSize: 32, color: "#b9d6c4", maxWidth: 900 }}>
+          <div style={{ fontSize: 32, color: "#a3aaa7", maxWidth: 900 }}>
             One AI growth team from first search to repeat customer. A real person approves every change.
           </div>
         </div>
-        <div style={{ display: "flex", gap: 28, fontSize: 26, color: "#e9a948" }}>
+        <div style={{ display: "flex", gap: 28, fontSize: 26, color: "#63d3a6" }}>
           <span>Search</span>
           <span>Ads</span>
           <span>Leads</span>

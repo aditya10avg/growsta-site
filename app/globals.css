@@ -1,57 +1,116 @@
 @import "tailwindcss";
 
-/* Tokens. Contrast measured 2026-12-01 (WCAG relative luminance):
-   ink/paper 14.9, muted/paper 5.9, muted/sand 5.2, forest/paper 10.9,
-   mint/forest 7.9, saffron/forest 6.0, ink/saffron 8.2, clay/paper 5.3. */
+/* One theme for the whole site: white and soft grey grounds, near-black ink,
+   one evergreen accent, one dark band. Contrast measured by script, all text 4.5:1+. */
 @theme {
-  --color-paper: #f6f1e7;
-  --color-card: #fffdf8;
-  --color-sand: #ece4d4;
-  --color-line: #ddd3c1;
-  --color-ink: #16201a;
-  --color-muted: #52605a;
-  --color-forest: #1d3b2e;
-  --color-forest-deep: #142a20;
-  --color-mint: #b9d6c4;
-  --color-saffron: #e9a948;
-  --color-clay: #9a4f1c;
+  --color-paper: #ffffff;
+  --color-surface: #f5f5f7;
+  --color-line: #e3e4e8;
+  --color-ink: #111113;
+  --color-muted: #5c5e66;
+  --color-accent: #0b6b4f;
+  --color-accent-deep: #08523c;
+  --color-accent-soft: #e8f3ee;
+  --color-night: #0d100f;
+  --color-night-2: #171b1a;
+  --color-night-line: #2a302e;
+  --color-night-muted: #a3aaa7;
+  --color-signal: #63d3a6;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --radius-card: 1.25rem;
-  --shadow-card: 0 1px 0 rgb(22 32 26 / 0.04), 0 12px 32px -16px rgb(22 32 26 / 0.18);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  --shadow-soft: 0 1px 2px rgb(17 17 19 / 0.04), 0 8px 24px -8px rgb(17 17 19 / 0.08);
+  --shadow-float: 0 2px 4px rgb(17 17 19 / 0.04), 0 24px 64px -16px rgb(17 17 19 / 0.18);
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 4.5rem;
 }
 
 body {
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-/* Subtle paper grain, drawn with CSS so it costs no request. */
-.grain {
-  background-image: radial-gradient(rgb(22 32 26 / 0.05) 1px, transparent 1px);
-  background-size: 22px 22px;
+/* Tracking is size-specific: tight on large type, neutral on body, a touch open on small. */
+.t-display {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.03;
 }
-
-.display {
-  font-family: var(--font-display);
-  font-optical-sizing: auto;
-  letter-spacing: -0.02em;
+.t-h2 {
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  line-height: 1.08;
+}
+.t-h3 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+.t-small {
+  letter-spacing: 0.01em;
+}
+.num {
+  font-variant-numeric: tabular-nums;
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-saffron);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: 6px;
+}
+
+/* Translucent header: content scrolls under it. */
+.glass {
+  background: rgb(255 255 255 / 0.72);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+/* Press feedback lives on the press. */
+.press {
+  transition:
+    transform 140ms ease-out,
+    background-color 160ms ease-out,
+    border-color 160ms ease-out,
+    color 160ms ease-out;
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+/* Linked or interactive cards lift 2px. */
+.lift {
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 220ms ease-out,
+    border-color 220ms ease-out;
+}
+.lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Underlines draw in. */
+.draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 220ms ease-out;
+}
+.draw:hover {
+  background-size: 100% 1px;
 }
 
 details > summary {
@@ -64,14 +123,86 @@ details[open] .faq-icon {
   transform: rotate(45deg);
 }
 
+/* The hero enters once on load. */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes enter-frame {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.enter {
+  animation: enter 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.enter-frame {
+  animation: enter-frame 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 250ms);
+}
+
+/* The one dealt moment: the live dot on the sample workspace. */
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(11 107 79 / 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgb(11 107 79 / 0);
+  }
+}
+.live-dot {
+  animation: pulse 2.8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
-    animation: none !important;
+  .enter,
+  .enter-frame {
+    animation: enter-fade 200ms ease both;
+  }
+  .live-dot {
+    animation: none;
+  }
+  .lift:hover,
+  .press:active {
+    transform: none;
+  }
+}
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: #ffffff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .glass {
+    background: #ffffff;
+    border-bottom: 1px solid var(--color-ink);
   }
 }

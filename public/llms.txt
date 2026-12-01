@@ -2,6 +2,19 @@
 
 > Growsta is an AI-native growth team for small and mid-sized, owner-led businesses in India and the United Arab Emirates. Software agents cover the whole path to a sale: they get the business found on Google and in AI assistants, bring in demand with Google Ads, answer every enquiry within minutes, follow up until the customer books, and bring customers back with review requests and re-booking reminders. A real person approves every public action.
 
+## Who it's for
+
+Owner-led businesses where a new customer usually starts with a search, a call or a WhatsApp message. Best fit: 1 to 5 years in, growing through word of mouth, hard to find on Google or in ChatGPT, has paid an agency before without knowing what it brought in, and loses enquiries at night or on weekends.
+
+- Clinics and healthcare: get named first for night-time searches, reply in minutes, claims checked before publishing.
+- Salons, spas and wellness: fill quiet slots from Google Maps and WhatsApp, bring regulars back with reminders.
+- Education and training: show up for course searches, answer fee questions, follow up until enrolment.
+- Real estate: reply first, follow up for weeks, pass serious buyers to the team.
+- Home services and trades: rank in the areas served and reply while the team is on site.
+- Professional services and manufacturers: appear on the shortlists buyers get from ChatGPT.
+
+Probably not a fit yet: businesses with an in-house marketing team they are happy with, sellers who only use marketplaces such as Amazon or Swiggy, and large multi-country ads programmes.
+
 ## The team (one agent per step)
 
 - Get found, Search agent (SEO, AEO, GEO): technical fixes, service and area pages, Google Business Profile posts, directory listings, and weekly checks of whether ChatGPT, Gemini and Perplexity name the business.

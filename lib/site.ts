@@ -142,7 +142,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Which businesses is Growsta for?",
-    a: "Owner-led small and mid-sized businesses that depend on local or online enquiries: clinics and healthcare, salons and spas, education and training, real estate, home services, professional services, manufacturers and showrooms. It works best for businesses that are growing but hard to find in search.",
+    a: "Owner-led small and mid-sized businesses where a new customer usually starts with a search, a call or a WhatsApp message: clinics and healthcare, salons, spas and wellness, education and training, real estate, home services and trades, professional services and manufacturers. It fits best if you are 1 to 5 years in, growing through word of mouth, hard to find on Google or in ChatGPT, and have paid an agency before without knowing what it brought in. It is probably not the right fit yet if you already have an in-house marketing team you are happy with, or sell only through marketplaces such as Amazon or Swiggy.",
   },
   {
     q: "Where does Growsta work?",
