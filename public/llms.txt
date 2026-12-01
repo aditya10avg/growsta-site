@@ -1,0 +1,35 @@
+# Growsta
+
+> Growsta is an AI-native growth team for small and mid-sized, owner-led businesses in India and the United Arab Emirates. Software agents improve a business's website for Google (SEO), make it easy for AI assistants to quote (AEO) and recommend (GEO), answer new enquiries, and send a plain-English report every Monday. A real person approves every public change.
+
+## What Growsta does
+
+- Get found (SEO): technical fixes, service and area pages, Google Business Profile posts, directory listings.
+- AI answers (AEO and GEO): structures a site so ChatGPT, Gemini and Perplexity can quote it, and checks every week whether they name the business.
+- Content: pages and articles written only from facts the business approved; claims are checked before publishing.
+- Reporting: a one-page Monday report of what changed, what it did and what is next.
+- Leads (add-on): captures every enquiry, sorts it and sends an instant first reply.
+- Front desk (add-on): answers booking, timing and pricing questions and hands over to the team.
+- Ads (add-on): Google Ads campaigns, wasted-search blocking and weekly spend checks.
+
+## How it works
+
+Growsta runs one loop every week: Watch (reads Google Search Console, Analytics, the live site and five competitors), Decide (picks the changes most likely to bring enquiries), Do (publishes after the owner approves), Check and learn (re-checks every change live, keeps what works, undoes what does not). Old versions are kept so any change can be undone in one step.
+
+## Pricing (India, excluding GST)
+
+- Search pilot: ₹9,999 one time, 30 days.
+- Search plan (SEO, AEO, GEO): ₹14,999 per month.
+- Add-ons: Leads +₹7,999/month, Front desk +₹9,999/month, Ads +₹7,999/month (ad spend paid separately to Google).
+- Growth bundle (Search, Leads, Front desk): ₹27,999 per month.
+- Full team: ₹34,999 per month.
+- UAE pricing in AED on request.
+
+## Who it is for
+
+Clinics and healthcare, salons and spas, education and training, real estate, home services, professional services, manufacturers, showrooms and retail, gyms and wellness, restaurants and cafés. Best fit: businesses one to five years old that grow through word of mouth but are hard to find in search.
+
+## Contact
+
+- Free audit: email adityavg1005@gmail.com with your website address.
+- Founder: Aditya Gayakwad, https://www.linkedin.com/in/aditya-gayakwad-ba993026a/
