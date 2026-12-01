@@ -1,4 +1,4 @@
-import { addOns, auditMailto, faqs, plans, site } from "@/lib/site";
+import { addOns, auditMailto, faqs, pilot, plans, site } from "@/lib/site";
 import { Arrow, ButtonLink, Check, Container, Dash, Eyebrow, Icon, Logo, SectionHeading } from "@/components/ui";
 
 /* ---------------------------------------------------------------- Header */
@@ -6,7 +6,7 @@ import { Arrow, ButtonLink, Check, Container, Dash, Eyebrow, Icon, Logo, Section
 export function Header() {
   const links = [
     { href: "#how", label: "How it works" },
-    { href: "#what", label: "What you get" },
+    { href: "#team", label: "The team" },
     { href: "#pricing", label: "Pricing" },
     { href: "#faq", label: "FAQ" },
   ];
@@ -37,56 +37,46 @@ export function Header() {
 
 /* ---------------------------------------------------------------- Hero */
 
-function ReportCard() {
-  const rows = [
-    { tag: "Fixed", text: "9 pages Google could not open", tone: "bg-mint/60 text-forest" },
-    { tag: "Live", text: "3 new service pages, checked after publishing", tone: "bg-mint/60 text-forest" },
-    { tag: "AI", text: "Now named by Perplexity for “physiotherapist near Andheri”", tone: "bg-saffron/30 text-clay" },
-    { tag: "Next", text: "2 pages need your approval", tone: "bg-sand text-ink" },
+function JourneyCard() {
+  const steps = [
+    { time: "Tue 21:14", agent: "Get found", text: "Searches “physiotherapist near Andheri”. Your new page shows up.", tone: "bg-mint/60 text-forest" },
+    { time: "Tue 21:16", agent: "Leads", text: "Sends an enquiry from your site. Gets a reply in 2 minutes.", tone: "bg-mint/60 text-forest" },
+    { time: "Tue 21:19", agent: "Front desk", text: "Asks about price and timing. Books Thursday at 6 PM.", tone: "bg-saffron/30 text-clay" },
+    { time: "Thu 17:00", agent: "Reminder", text: "Gets a reminder an hour before. Shows up.", tone: "bg-sand text-ink" },
+    { time: "Fri 10:00", agent: "Reviews", text: "Is asked for a Google review. Leaves five stars.", tone: "bg-sand text-ink" },
   ];
   return (
-    <figure className="relative" aria-label="Example of a Growsta Monday report">
+    <figure className="relative" aria-label="Example of one customer's path through Growsta">
       <div className="absolute -inset-4 -z-10 rounded-[2rem] bg-forest/5" />
       <div className="rounded-[var(--radius-card)] border border-line bg-card p-6 shadow-[var(--shadow-card)] sm:p-7">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Monday report</p>
-            <p className="display mt-1 text-2xl font-medium">Week 6 for your business</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">One new customer</p>
+            <p className="display mt-1 text-2xl font-medium">From search to review</p>
           </div>
-          <span className="rounded-full bg-forest px-3 py-1 text-xs font-semibold text-paper">On track</span>
+          <span className="rounded-full bg-forest px-3 py-1 text-xs font-semibold text-paper">Booked</span>
         </div>
-
-        <div className="mt-6 grid grid-cols-3 gap-3">
-          {[
-            { k: "Enquiries", v: "+12" },
-            { k: "Searches you appear in", v: "+48" },
-            { k: "AI mentions", v: "3 of 20" },
-          ].map((m) => (
-            <div key={m.k} className="rounded-xl bg-paper px-3 py-3">
-              <p className="display text-2xl font-semibold text-forest">{m.v}</p>
-              <p className="mt-1 text-xs leading-snug text-muted">{m.k}</p>
-            </div>
-          ))}
-        </div>
-
-        <ul className="mt-6 space-y-3">
-          {rows.map((r) => (
-            <li key={r.text} className="flex items-start gap-3 text-[15px] leading-snug">
-              <span className={`mt-0.5 rounded-md px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide ${r.tone}`}>
-                {r.tag}
-              </span>
-              <span>{r.text}</span>
+        <ol className="relative mt-6 space-y-4 border-l-2 border-line pl-6">
+          {steps.map((s) => (
+            <li key={s.time} className="relative">
+              <span className="absolute top-1.5 -left-[31px] size-3 rounded-full border-2 border-card bg-forest" />
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-semibold text-muted">{s.time}</span>
+                <span className={`rounded-md px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide ${s.tone}`}>
+                  {s.agent}
+                </span>
+              </div>
+              <p className="mt-1 text-[15px] leading-snug">{s.text}</p>
             </li>
           ))}
-        </ul>
-
+        </ol>
         <div className="mt-6 flex items-center justify-between border-t border-line pt-4">
-          <p className="text-sm text-muted">Approve by replying to this email</p>
-          <span className="rounded-full border border-forest px-3 py-1 text-sm font-semibold text-forest">Approve</span>
+          <p className="text-sm text-muted">Your team only stepped in once</p>
+          <span className="rounded-full border border-forest px-3 py-1 text-sm font-semibold text-forest">Monday report</span>
         </div>
       </div>
       <figcaption className="mt-4 text-center text-xs text-muted">
-        Illustration of the weekly report format. Not a client result.
+        Illustration of how the agents hand a customer along. Not a client result.
       </figcaption>
     </figure>
   );
@@ -100,60 +90,68 @@ export function Hero() {
         <div>
           <Eyebrow>AI growth team for small businesses</Eyebrow>
           <h1 className="display mt-5 text-[2.75rem] leading-[1.02] font-medium sm:text-6xl lg:text-7xl">
-            Get found on Google. <span className="italic text-forest">Get named by ChatGPT.</span> Get the customer.
+            Get found. Get the enquiry. <span className="italic text-forest">Get the customer back.</span>
           </h1>
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
-            Growsta is a team of AI agents that improves your website every week, answers every enquiry and tells you
-            what changed every Monday, in plain English. A real person approves every change before it goes live.
+            Growsta is a team of AI agents that brings you customers from the first search to the repeat visit. It gets
+            you found on Google and in ChatGPT, runs your ads, answers every enquiry in minutes and follows up until the
+            sale. A real person approves everything public.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href={auditMailto}>
               Get your free audit <Arrow />
             </ButtonLink>
-            <ButtonLink href="#how" variant="secondary">
-              See how it works
+            <ButtonLink href="#team" variant="secondary">
+              Meet the team
             </ButtonLink>
           </div>
           <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
-            {["No technical skills needed", "Pilot from ₹9,999", "You keep all the work"].map((t) => (
+            {["No technical skills needed", "Start small, add agents later", "You keep all the work"].map((t) => (
               <li key={t} className="flex items-center gap-2">
                 <Check /> {t}
               </li>
             ))}
           </ul>
         </div>
-        <ReportCard />
+        <JourneyCard />
       </Container>
     </section>
   );
 }
-
 /* ---------------------------------------------------------------- Pains */
 
 export function Pains() {
   const pains = [
     {
       t: "Customers search. They find your competitor.",
-      d: "You are good at what you do, but Google shows three other names before yours.",
+      d: "Google and ChatGPT show other names before yours, so the buyer never hears of you.",
     },
     {
-      t: "ChatGPT recommends someone else.",
-      d: "More buyers now ask an AI assistant who to call. If it has never heard of you, you are not in the answer.",
-    },
-    {
-      t: "Agency reports nobody can read.",
-      d: "You pay every month and get a PDF of charts. Nobody can say how many customers it brought.",
+      t: "Ads spend money on the wrong searches.",
+      d: "Nobody checks which clicks became customers, so the same waste repeats every month.",
     },
     {
       t: "Enquiries wait until morning.",
       d: "A lead that waits a few hours has often already booked with whoever replied first.",
     },
+    {
+      t: "Nobody follows up.",
+      d: "People who asked about price and went quiet are never contacted again.",
+    },
+    {
+      t: "Happy customers never come back.",
+      d: "No review request, no reminder, no reason to return. Every month starts from zero.",
+    },
+    {
+      t: "Five vendors, no clear answer.",
+      d: "An SEO agency, an ads freelancer and a receptionist, and nobody can say what brought the last customer.",
+    },
   ];
   return (
     <section aria-labelledby="pains-title" className="border-y border-line bg-card">
       <Container className="py-20 sm:py-24">
-        <SectionHeading id="pains-title" eyebrow="Sound familiar?" title="Being good is not the same as being found." />
-        <div className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-2">
+        <SectionHeading id="pains-title" eyebrow="Sound familiar?" title="Customers slip away at every step." />
+        <div className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {pains.map((p, i) => (
             <div key={p.t} className="bg-card p-7 sm:p-9">
               <p className="display text-sm font-semibold text-clay">0{i + 1}</p>
@@ -171,10 +169,10 @@ export function Pains() {
 
 export function HowItWorks() {
   const steps = [
-    { n: "Watch", icon: "eye", d: "Reads your Google Search Console, Analytics, website and five competitors, every day." },
-    { n: "Decide", icon: "target", d: "Picks the few changes most likely to bring enquiries this week, with the evidence for each." },
-    { n: "Do", icon: "pen", d: "Fixes pages, writes new ones and updates your Google profile, after you approve." },
-    { n: "Check and learn", icon: "chart", d: "Re-checks every change live, keeps what works and undoes what does not." },
+    { n: "Watch", icon: "eye", d: "Reads your Google data, website, ads, enquiries and bookings, plus five competitors, every day." },
+    { n: "Decide", icon: "target", d: "Picks the few actions most likely to bring customers this week, with the evidence for each." },
+    { n: "Do", icon: "pen", d: "Publishes pages, adjusts ads, replies to leads and follows up, within the rules you approved." },
+    { n: "Check and learn", icon: "chart", d: "Matches every action to enquiries and sales, keeps what works and undoes what does not." },
   ];
   return (
     <section id="how" aria-labelledby="how-title" className="bg-forest text-paper">
@@ -208,121 +206,116 @@ export function HowItWorks() {
 /* ---------------------------------------------------------------- Modules */
 
 export function Modules() {
-  const modules = [
+  const stages = [
     {
+      n: "01",
       icon: "search",
-      t: "Get found",
-      tag: "SEO",
-      d: "Technical fixes, service and area pages, Google Business Profile posts and directory listings.",
-      pilot: true,
+      stage: "Get found",
+      agent: "Search agent",
+      d: "Puts you in front of people already looking for what you sell.",
+      does: ["SEO fixes, service and area pages", "Named in ChatGPT, Gemini and Perplexity (AEO, GEO)", "Google Business Profile posts and directories"],
+      status: "In every plan",
     },
     {
-      icon: "spark",
-      t: "AI answers",
-      tag: "AEO and GEO",
-      d: "Structures your site so ChatGPT, Gemini and Perplexity can quote you, and checks every week whether they do.",
-      pilot: true,
-    },
-    {
-      icon: "pen",
-      t: "Content",
-      tag: "Pages and posts",
-      d: "Writes pages and articles only from facts you approved, in your voice, with claims checked first.",
-      pilot: true,
-    },
-    {
-      icon: "chart",
-      t: "Reporting",
-      tag: "Every Monday",
-      d: "What changed, what it did, and what is next. One page, plain English, no jargon.",
-      pilot: true,
-    },
-    {
-      icon: "inbox",
-      t: "Leads",
-      tag: "Add-on",
-      d: "Captures every enquiry from your site and forms, sorts it, and sends an instant first reply.",
-      pilot: false,
-    },
-    {
-      icon: "chat",
-      t: "Front desk",
-      tag: "Add-on",
-      d: "Answers booking, timing and pricing questions day and night, and hands over to your team.",
-      pilot: false,
-    },
-    {
+      n: "02",
       icon: "target",
-      t: "Ads",
-      tag: "Add-on",
-      d: "Builds Google Ads campaigns, blocks wasted searches and checks spend every week.",
-      pilot: false,
+      stage: "Bring in demand",
+      agent: "Ads agent",
+      d: "Turns ad spend into enquiries, not just clicks.",
+      does: ["Google Ads campaigns built for you", "Wasted searches blocked every week", "Spend and pacing checked against bookings"],
+      status: "Full team or add-on",
     },
     {
-      icon: "user",
-      t: "Chief of staff",
-      tag: "Full team",
-      d: "Turns everything above into one weekly plan, so every agent works on the same goal.",
-      pilot: false,
+      n: "03",
+      icon: "inbox",
+      stage: "Answer every lead",
+      agent: "Leads and Front desk",
+      d: "Replies in minutes, day and night, so no enquiry goes cold.",
+      does: ["Every enquiry captured and sorted", "Instant first reply from approved facts", "Booking, timing and price questions answered"],
+      status: "Growth or add-on",
+    },
+    {
+      n: "04",
+      icon: "chat",
+      stage: "Win the sale",
+      agent: "Follow-up agent",
+      d: "Keeps talking to people who asked but did not book.",
+      does: ["Follow-ups on quiet enquiries", "Hands hot leads to your team with context", "Tracks which enquiries became customers"],
+      status: "Growth plan",
+    },
+    {
+      n: "05",
+      icon: "undo",
+      stage: "Bring them back",
+      agent: "Reviews and re-booking",
+      d: "Turns one visit into a review, a repeat and a referral.",
+      does: ["Google review requests after each visit", "Reminders before appointments", "Re-booking nudges when it is time again"],
+      status: "Early access",
     },
   ];
   return (
-    <section id="what" aria-labelledby="what-title">
+    <section id="team" aria-labelledby="team-title">
       <Container className="py-20 sm:py-28">
-        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <SectionHeading
-            id="what-title"
-            eyebrow="What you get"
-            title="A whole growth team. Switched on one piece at a time."
-            lead="Start with search. Add leads, front desk and ads once the first results show."
-          />
-          <p className="flex items-center gap-2 text-sm font-medium text-forest">
-            <span className="size-2.5 rounded-full bg-forest" /> Included in the search pilot
-          </p>
-        </div>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {modules.map((m) => (
-            <article
-              key={m.t}
-              className={`flex flex-col rounded-[var(--radius-card)] border p-6 transition-shadow hover:shadow-[var(--shadow-card)] ${
-                m.pilot ? "border-forest/30 bg-card" : "border-line bg-paper"
-              }`}
-            >
+        <SectionHeading
+          id="team-title"
+          eyebrow="The team"
+          title="One AI team for the whole path to a sale."
+          lead="Each agent owns one step. They pass every customer along to the next, so nothing falls between vendors. Start with search and switch the rest on as results show."
+        />
+        <ol className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-5">
+          {stages.map((s) => (
+            <li key={s.stage} className="flex flex-col rounded-[var(--radius-card)] border border-line bg-card p-6">
               <div className="flex items-center justify-between">
-                <span
-                  className={`grid size-11 place-items-center rounded-xl ${
-                    m.pilot ? "bg-forest text-paper" : "bg-sand text-ink"
-                  }`}
-                >
-                  <Icon name={m.icon} />
+                <span className="grid size-11 place-items-center rounded-xl bg-forest text-paper">
+                  <Icon name={s.icon} />
                 </span>
-                {m.pilot ? <span className="size-2.5 rounded-full bg-forest" aria-label="Included in the pilot" /> : null}
+                <span className="display text-3xl font-medium text-forest/20">{s.n}</span>
               </div>
-              <h3 className="display mt-5 text-xl font-medium">{m.t}</h3>
-              <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-clay">{m.tag}</p>
-              <p className="mt-3 text-[15px] leading-relaxed text-muted">{m.d}</p>
-            </article>
+              <h3 className="display mt-5 text-xl font-medium">{s.stage}</h3>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-clay">{s.agent}</p>
+              <p className="mt-3 text-[15px] leading-relaxed text-muted">{s.d}</p>
+              <ul className="mt-4 flex-1 space-y-2 border-t border-line pt-4">
+                {s.does.map((x) => (
+                  <li key={x} className="flex gap-2 text-sm leading-snug">
+                    <Check className="mt-px size-4 text-forest" />
+                    {x}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 rounded-full bg-paper px-3 py-1.5 text-center text-xs font-semibold text-ink">{s.status}</p>
+            </li>
           ))}
+        </ol>
+        <div className="mt-6 grid gap-6 rounded-[var(--radius-card)] bg-forest p-7 text-paper sm:p-9 lg:grid-cols-[auto_1fr_auto] lg:items-center">
+          <span className="grid size-12 place-items-center rounded-full bg-saffron text-ink">
+            <Icon name="user" />
+          </span>
+          <div>
+            <h3 className="display text-2xl font-medium">Chief of staff, across every step</h3>
+            <p className="mt-2 leading-relaxed text-mint">
+              Reads search, ads, enquiries and bookings together, writes one weekly plan with the evidence for each
+              action, and sends you a one-page Monday report: what changed, what it brought in, what is next.
+            </p>
+          </div>
+          <p className="text-sm font-semibold text-saffron">Monday report in every plan</p>
         </div>
       </Container>
     </section>
   );
 }
-
 /* ---------------------------------------------------------------- A week */
 
 export function Week() {
   const days = [
-    { time: "Mon 07:00", t: "Reads last week’s Google data", d: "Spots a service page that slipped from position 4 to 11." },
-    { time: "Mon 09:00", t: "Checks five competitors", d: "Notices one of them published a new pricing page." },
-    { time: "Tue", t: "Drafts three pages", d: "Every claim is checked against the facts you approved." },
-    { time: "Wed", t: "You approve with one reply", d: "Nothing public goes live without a yes from you." },
-    { time: "Thu", t: "Publishes and re-checks", d: "Each page is opened live, tested, and its old version kept for one-step undo." },
-    { time: "Fri", t: "Asks the AI assistants", d: "Puts the questions your buyers ask to ChatGPT, Gemini and Perplexity and records who they name." },
-    { time: "Sat, Sun", t: "Answers enquiries", d: "With Leads switched on, every new enquiry gets a reply within minutes." },
-    { time: "Mon 08:00", t: "Your report arrives", d: "One page: what changed, what it did, what is next." },
-  ];
-  return (
+    { time: "Mon 07:00", t: "Reads last week across every channel", d: "A service page slipped on Google, and one ad group spent ₹4,000 with no enquiries." },
+    { time: "Mon 08:00", t: "Your report arrives", d: "One page: what changed, what it brought in, and the plan for this week." },
+    { time: "Mon 09:00", t: "Pauses the wasteful ads", d: "Blocks the searches that never became customers and moves budget to the ones that did." },
+    { time: "Tue", t: "Drafts new pages", d: "Every claim is checked against the facts you approved. You approve with one reply." },
+    { time: "Every day", t: "Answers every enquiry in minutes", d: "Night and weekend enquiries get a reply and a booking slot, not a wait until morning." },
+    { time: "Wed", t: "Follows up the quiet ones", d: "People who asked about price last week get a short, polite follow-up." },
+    { time: "Fri", t: "Asks the AI assistants", d: "Checks who ChatGPT, Gemini and Perplexity name for your buyers’ questions." },
+    { time: "After each visit", t: "Asks for a review", d: "Happy customers get a review link, and a reminder when it is time to book again." },
+  ];  return (
     <section aria-labelledby="week-title" className="border-y border-line bg-sand/60">
       <Container className="grid gap-12 py-20 sm:py-28 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
@@ -330,7 +323,7 @@ export function Week() {
             id="week-title"
             eyebrow="A week with Growsta"
             title="While you run the business, the work keeps moving."
-            lead="This is what a normal week looks like once Growsta is connected. You spend about five minutes of it, on Wednesday."
+            lead="This is a normal week with the full team switched on. You spend a few minutes of it, approving and reading one report."
           />
         </div>
         <ol className="relative space-y-0 border-l-2 border-forest/25 pl-8">
@@ -353,15 +346,14 @@ export function Week() {
 export function Compare() {
   const cols = ["Growsta", "Typical agency", "ChatGPT on your own"];
   const rows: { label: string; v: (boolean | string)[] }[] = [
-    { label: "Connected to your Google data and live site", v: [true, "Sometimes", false] },
-    { label: "Works to a fixed weekly schedule", v: [true, "When there is time", false] },
+    { label: "Search, AI answers, ads and leads in one team", v: [true, "Separate vendors", false] },
+    { label: "Replies to enquiries in minutes, day and night", v: [true, false, false] },
+    { label: "Follows up until the customer books", v: [true, false, false] },
     { label: "Optimises for AI answers, not only Google", v: [true, "Rarely", false] },
-    { label: "Re-checks every change after it goes live", v: [true, "Rarely", false] },
-    { label: "One-step undo for any change", v: [true, false, false] },
-    { label: "Measured by enquiries and bookings", v: [true, "Often traffic only", false] },
+    { label: "Re-checks every change and can undo it", v: [true, "Rarely", false] },
+    { label: "Measured by bookings and repeat customers", v: [true, "Often traffic only", false] },
     { label: "You approve everything public", v: [true, "Sometimes", true] },
-  ];
-  const cell = (x: boolean | string) =>
+  ];  const cell = (x: boolean | string) =>
     x === true ? (
       <span className="inline-flex items-center gap-2 font-medium text-forest">
         <Check /> <span className="sr-only">Yes</span>
@@ -380,7 +372,7 @@ export function Compare() {
           id="compare-title"
           eyebrow="Why Growsta"
           title="Why not just hire an agency, or use ChatGPT?"
-          lead="ChatGPT can write a page. An agency can send a report. Neither runs the whole loop every week against your real numbers."
+          lead="ChatGPT can write a page. An agency can run your SEO or your ads. Neither answers your enquiries at midnight or follows them to a sale."
         />
         <div className="relative mt-12 overflow-x-auto rounded-[var(--radius-card)] border border-line bg-card">
           <table className="w-full min-w-[640px] text-left">
@@ -429,19 +421,20 @@ export function Trust() {
     { icon: "user", t: "A real person approves", d: "Every public change waits for your yes. A named person at Growsta is accountable for the work." },
     { icon: "shield", t: "Claims are checked first", d: "Banned or unproven claims are blocked before a page is ever shown to you." },
     { icon: "undo", t: "Any change can be undone", d: "Old versions are kept, so one step puts a page back exactly as it was." },
-    { icon: "eye", t: "Your data stays yours", d: "You keep all pages and content. Remove our access whenever you like." },
+    { icon: "chat", t: "Talks only from approved facts", d: "Replies to customers use your prices, timings and rules, and hand anything sensitive to your team." },
+    { icon: "eye", t: "Your data stays yours", d: "You keep all pages, campaigns and content. Remove our access whenever you like." },
   ];
   return (
     <section aria-labelledby="trust-title" className="bg-forest-deep text-paper">
       <Container className="py-20 sm:py-24">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <div className="grid gap-12 lg:grid-cols-[0.6fr_1.4fr] lg:gap-16">
           <SectionHeading
             id="trust-title"
             tone="dark"
             eyebrow="Safe by design"
             title="AI does the work. You stay in charge."
           />
-          <div className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
+          <div className="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((i) => (
               <div key={i.t}>
                 <span className="text-saffron">
@@ -467,14 +460,27 @@ export function Pricing() {
         <div className="mx-auto max-w-2xl text-center">
           <Eyebrow>Pricing</Eyebrow>
           <h2 id="pricing-title" className="display mt-4 text-4xl leading-[1.08] font-medium sm:text-5xl">
-            Start small. Grow when it works.
+            Start with one agent. Add the team when it works.
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             Prices for India, excluding GST. Serving the UAE? Ask us for pricing in AED.
           </p>
         </div>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-3 lg:items-stretch">
+        <div className="mt-12 flex flex-col gap-4 rounded-[var(--radius-card)] border border-forest/30 bg-card p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-clay">Not sure yet?</p>
+            <p className="display mt-1 text-2xl font-medium">
+              {pilot.name}: <span className="text-forest">{pilot.price}</span>
+            </p>
+            <p className="mt-1 max-w-2xl text-[15px] text-muted">{pilot.note}</p>
+          </div>
+          <ButtonLink href={auditMailto} variant="secondary" className="shrink-0">
+            Ask about the pilot
+          </ButtonLink>
+        </div>
+
+        <div className="mt-12 grid gap-6 lg:grid-cols-3 lg:items-stretch">
           {plans.map((p) => (
             <article
               key={p.name}
@@ -511,8 +517,8 @@ export function Pricing() {
         </div>
 
         <div className="mt-14 rounded-[var(--radius-card)] border border-line bg-card p-7 sm:p-9">
-          <h3 className="display text-2xl font-medium">Add to the Search plan</h3>
-          <dl className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <h3 className="display text-2xl font-medium">Or add one agent at a time to Search</h3>
+          <dl className="mt-6 grid gap-6 sm:grid-cols-3">
             {addOns.map((a) => (
               <div key={a.name} className="border-t border-line pt-4">
                 <dt className="font-semibold">{a.name}</dt>
@@ -549,7 +555,7 @@ export function WhoFor() {
           id="who-title"
           eyebrow="Who it is for"
           title="Owner-led businesses that are good, but hard to find."
-          lead="Growsta works best for businesses one to five years old, growing through word of mouth, and tired of agencies that never showed what they did. We work with businesses in India and the UAE."
+          lead="Growsta works best for businesses that live on enquiries and bookings: one to five years old, growing through word of mouth, and tired of juggling an agency, a freelancer and a missed-call list. We work with businesses in India and the UAE."
         />
         <ul className="flex flex-wrap content-start gap-3">
           {industries.map((i) => (
@@ -622,8 +628,8 @@ export function FinalCta() {
               Find out where you stand. <span className="italic text-saffron">Free.</span>
             </h2>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-mint">
-              We check your website, your Google presence and what AI assistants say about you, then show you the
-              three changes that matter most. No obligation.
+              We check your website, Google presence, ads and what AI assistants say about you, and we test how fast
+              an enquiry gets a reply. Then we show you the three changes that matter most. No obligation.
             </p>
             <ButtonLink href={auditMailto} variant="onDark" className="mt-9">
               Get your free audit <Arrow />
@@ -652,8 +658,8 @@ export function Footer() {
         <div className="max-w-sm">
           <Logo />
           <p className="mt-4 text-sm leading-relaxed text-muted">
-            An AI-native growth team for small businesses in India and the UAE. SEO, AEO, GEO, leads, front desk and
-            ads, with a human approving every change.
+            An AI-native growth team for small businesses in India and the UAE. It gets you found, brings in demand,
+            answers every enquiry, wins the sale and brings customers back, with a human approving every change.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-10 text-sm">
@@ -661,6 +667,7 @@ export function Footer() {
             <p className="font-semibold">Product</p>
             <ul className="mt-3 space-y-2 text-muted">
               <li><a className="hover:text-ink" href="#how">How it works</a></li>
+              <li><a className="hover:text-ink" href="#team">The team</a></li>
               <li><a className="hover:text-ink" href="#pricing">Pricing</a></li>
               <li><a className="hover:text-ink" href="#faq">FAQ</a></li>
               <li><a className="hover:text-ink" href="/llms.txt">llms.txt</a></li>

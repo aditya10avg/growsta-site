@@ -1,4 +1,4 @@
-import { addOns, faqs, plans, site } from "@/lib/site";
+import { addOns, faqs, pilot, plans, site } from "@/lib/site";
 import {
   Compare,
   Faq,
@@ -45,7 +45,7 @@ const jsonLd = {
       "@type": "Service",
       "@id": `${site.url}/#service`,
       name: "Growsta AI growth team",
-      serviceType: "SEO, answer engine optimisation (AEO) and generative engine optimisation (GEO) for small businesses",
+      serviceType: "AI growth team for small businesses: SEO, AEO, GEO, Google Ads, lead response, front desk, follow-ups, reviews and re-booking",
       description: site.description,
       provider: { "@id": `${site.url}/#org` },
       areaServed: site.areaServed.map((name) => ({ "@type": "Country", name })),
@@ -54,6 +54,7 @@ const jsonLd = {
         "@type": "OfferCatalog",
         name: "Growsta plans (India)",
         itemListElement: [
+          { "@type": "Offer", name: pilot.name, description: pilot.note, price: priceNumber(pilot.price), priceCurrency: "INR" },
           ...plans.map((p) => ({
             "@type": "Offer",
             name: p.name,

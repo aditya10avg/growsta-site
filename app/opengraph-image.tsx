@@ -33,19 +33,19 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <div style={{ fontSize: 76, lineHeight: 1.05, fontWeight: 700, maxWidth: 980 }}>
-            Get found on Google and named by ChatGPT.
+            Get found. Get the enquiry. Get the customer back.
           </div>
           <div style={{ fontSize: 32, color: "#b9d6c4", maxWidth: 900 }}>
-            An AI growth team for small businesses. A real person approves every change.
+            One AI growth team from first search to repeat customer. A real person approves every change.
           </div>
         </div>
         <div style={{ display: "flex", gap: 28, fontSize: 26, color: "#e9a948" }}>
-          <span>SEO</span>
-          <span>AEO</span>
-          <span>GEO</span>
+          <span>Search</span>
+          <span>Ads</span>
           <span>Leads</span>
           <span>Front desk</span>
-          <span>Ads</span>
+          <span>Follow-up</span>
+          <span>Reviews</span>
         </div>
       </div>
     ),

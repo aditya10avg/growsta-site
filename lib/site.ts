@@ -9,9 +9,9 @@ function resolveSiteUrl(): string {
 export const site = {
   name: "Growsta",
   url: resolveSiteUrl(),
-  title: "Growsta | AI growth team for small businesses (SEO, AEO and GEO)",
+  title: "Growsta | AI growth team for small businesses: found, booked, coming back",
   description:
-    "Growsta is an AI-native growth team for small businesses. It gets you found on Google and named in ChatGPT, Gemini and Perplexity answers, answers every enquiry, and reports results every Monday. A real person approves every change.",
+    "Growsta is an AI-native growth team for small businesses. It gets you found on Google and in ChatGPT, runs your Google Ads, answers every enquiry in minutes, follows up until the sale and brings customers back. A real person approves every public action.",
   email: "adityavg1005@gmail.com",
   founder: {
     name: "Aditya Gayakwad",
@@ -36,32 +36,38 @@ export type Plan = {
   cta: string;
 };
 
+export const pilot = {
+  name: "30-day search pilot",
+  price: "₹9,999",
+  note: "One time. We fix and grow your search presence for 30 days so you can judge the work before any monthly plan.",
+};
+
 export const plans: Plan[] = [
-  {
-    name: "Search pilot",
-    price: "₹9,999",
-    period: "one time, 30 days",
-    blurb: "Try it on your own website before you commit to anything.",
-    features: [
-      "Full audit of your site, Google profile and competitors",
-      "Technical fixes and page improvements",
-      "AI-answer check: ChatGPT, Gemini and Perplexity",
-      "Weekly report in plain English",
-      "You keep all the work",
-    ],
-    cta: "Start with a free audit",
-  },
   {
     name: "Search",
     price: "₹14,999",
     period: "per month",
-    blurb: "Get found on Google and in AI answers, every week.",
+    blurb: "Get found on Google and named in AI answers.",
     features: [
       "SEO, AEO and GEO run every week",
       "2 to 3 new pages or posts a week",
-      "Rankings tracked against 5 competitors",
       "Google Business Profile posts",
+      "Rankings tracked against 5 competitors",
       "Monday report and monthly review call",
+    ],
+    cta: "Start with a free audit",
+  },
+  {
+    name: "Growth",
+    price: "₹27,999",
+    period: "per month",
+    blurb: "Get found, then answer and follow up every enquiry.",
+    features: [
+      "Everything in Search",
+      "Every enquiry captured and answered in minutes",
+      "Front desk for booking, timing and price questions",
+      "Follow-ups until the enquiry books or says no",
+      "One report from search to booking",
     ],
     featured: true,
     cta: "Get a free audit",
@@ -70,23 +76,21 @@ export const plans: Plan[] = [
     name: "Full team",
     price: "₹34,999",
     period: "per month",
-    blurb: "Search, leads, front desk and ads working together.",
+    blurb: "Every agent working on one weekly plan.",
     features: [
-      "Everything in Search",
-      "Every enquiry answered within minutes",
-      "Front desk that handles booking questions",
-      "Google Ads built, watched and trimmed",
+      "Everything in Growth",
+      "Google Ads built, watched and trimmed weekly",
+      "Review requests and re-booking reminders (early access)",
+      "Chief of staff: one plan across every channel",
       "Ad spend is paid separately, to Google",
     ],
     cta: "Talk to us",
   },
 ];
-
 export const addOns = [
   { name: "Leads", price: "+₹7,999 / month", note: "Capture, sort and instantly reply to every enquiry." },
   { name: "Front desk", price: "+₹9,999 / month", note: "Answers booking and pricing questions, day and night." },
   { name: "Ads", price: "+₹7,999 / month", note: "Google Ads campaigns, wasted spend cut every week." },
-  { name: "Growth bundle", price: "₹27,999 / month", note: "Search plus Leads plus Front desk." },
 ];
 
 export type Faq = { q: string; a: string };
@@ -94,15 +98,27 @@ export type Faq = { q: string; a: string };
 export const faqs: Faq[] = [
   {
     q: "What is Growsta?",
-    a: "Growsta is an AI-native growth team for small businesses. Software agents improve your website for Google, get your business named in AI assistants like ChatGPT, Gemini and Perplexity, answer new enquiries and report results every week. A real person reviews and approves every public change.",
+    a: "Growsta is an AI-native growth team for small businesses. Software agents cover the whole path to a sale: they get you found on Google and in AI assistants, run your Google Ads, answer every enquiry within minutes, follow up until the customer books, and ask happy customers for reviews and repeat visits. A real person reviews and approves every public action.",
+  },
+  {
+    q: "Do I have to buy the whole team at once?",
+    a: "No. Most businesses start with search, because it is the cheapest way to see results. Leads, Front desk and Ads are switched on once the first results show, and each one can be added on its own.",
+  },
+  {
+    q: "Will Growsta talk to my customers?",
+    a: "Only if you switch on Leads or Front desk, and only with replies built from the facts, prices and timings you approve. It hands the conversation to your team for anything it should not answer, such as medical or legal advice, complaints or custom quotes.",
+  },
+  {
+    q: "Who pays for the ads?",
+    a: "You pay Google directly for ad spend, on your own Google Ads account. Growsta builds the campaigns, blocks searches that waste money and checks spend every week. You set the budget and can pause it at any time.",
   },
   {
     q: "What do SEO, AEO and GEO mean?",
     a: "SEO (search engine optimisation) helps you rank on Google. AEO (answer engine optimisation) makes your site easy for AI assistants to quote as a direct answer. GEO (generative engine optimisation) helps tools like ChatGPT and Gemini recommend your business when someone asks for a provider like you. Growsta does all three together.",
   },
   {
-    q: "How is Growsta different from an SEO agency?",
-    a: "Growsta is connected to your Google Search Console, Analytics and live website, and it runs on a fixed schedule instead of when someone has time. It re-checks every change after it goes live, keeps old versions so any change can be undone in one step, and measures success by enquiries and bookings, not by reports.",
+    q: "How is Growsta different from a marketing agency?",
+    a: "Growsta is connected to your Google Search Console, Analytics, ads account, enquiry inbox and live website, and it runs on a fixed schedule instead of when someone has time. It re-checks every change after it goes live, keeps old versions so any change can be undone in one step, and measures success by enquiries, bookings and repeat customers, not by reports.",
   },
   {
     q: "Why not just use ChatGPT myself?",
@@ -122,7 +138,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "How much does Growsta cost?",
-    a: "In India, the 30-day search pilot is ₹9,999 and the Search plan is ₹14,999 a month. Leads, Front desk and Ads can be added, and the Full team plan is ₹34,999 a month. Ad spend is paid separately to Google. Ask us for UAE pricing in AED.",
+    a: "In India, the 30-day search pilot is ₹9,999. Monthly plans are Search at ₹14,999, Growth (search, leads and front desk) at ₹27,999, and Full team (everything, including ads) at ₹34,999. Leads, Front desk and Ads can also be added one at a time. Ad spend is paid separately to Google. Ask us for UAE pricing in AED.",
   },
   {
     q: "Which businesses is Growsta for?",

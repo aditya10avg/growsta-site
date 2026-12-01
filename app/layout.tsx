@@ -28,6 +28,10 @@ export const metadata: Metadata = {
     "local SEO India",
     "SEO agency alternative",
     "AI marketing for small business",
+    "AI receptionist for small business",
+    "lead follow-up automation",
+    "Google Ads management India",
+    "review and re-booking automation",
   ],
   openGraph: {
     type: "website",

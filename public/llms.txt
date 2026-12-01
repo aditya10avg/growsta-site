@@ -1,33 +1,32 @@
 # Growsta
 
-> Growsta is an AI-native growth team for small and mid-sized, owner-led businesses in India and the United Arab Emirates. Software agents improve a business's website for Google (SEO), make it easy for AI assistants to quote (AEO) and recommend (GEO), answer new enquiries, and send a plain-English report every Monday. A real person approves every public change.
+> Growsta is an AI-native growth team for small and mid-sized, owner-led businesses in India and the United Arab Emirates. Software agents cover the whole path to a sale: they get the business found on Google and in AI assistants, bring in demand with Google Ads, answer every enquiry within minutes, follow up until the customer books, and bring customers back with review requests and re-booking reminders. A real person approves every public action.
 
-## What Growsta does
+## The team (one agent per step)
 
-- Get found (SEO): technical fixes, service and area pages, Google Business Profile posts, directory listings.
-- AI answers (AEO and GEO): structures a site so ChatGPT, Gemini and Perplexity can quote it, and checks every week whether they name the business.
-- Content: pages and articles written only from facts the business approved; claims are checked before publishing.
-- Reporting: a one-page Monday report of what changed, what it did and what is next.
-- Leads (add-on): captures every enquiry, sorts it and sends an instant first reply.
-- Front desk (add-on): answers booking, timing and pricing questions and hands over to the team.
-- Ads (add-on): Google Ads campaigns, wasted-search blocking and weekly spend checks.
+- Get found, Search agent (SEO, AEO, GEO): technical fixes, service and area pages, Google Business Profile posts, directory listings, and weekly checks of whether ChatGPT, Gemini and Perplexity name the business.
+- Bring in demand, Ads agent: builds Google Ads campaigns, blocks searches that waste money, and checks spend and pacing against bookings every week.
+- Answer every lead, Leads and Front desk: captures and sorts every enquiry, sends an instant first reply from approved facts, and answers booking, timing and price questions. It hands over to the business's team for anything it should not answer.
+- Win the sale, Follow-up agent: follows up on enquiries that went quiet and hands hot leads to the team with context.
+- Bring them back, Reviews and re-booking (early access): asks for Google reviews after a visit, sends reminders and re-booking nudges.
+- Chief of staff: reads search, ads, enquiries and bookings together, writes one weekly plan with evidence, and sends a one-page Monday report.
 
 ## How it works
 
-Growsta runs one loop every week: Watch (reads Google Search Console, Analytics, the live site and five competitors), Decide (picks the changes most likely to bring enquiries), Do (publishes after the owner approves), Check and learn (re-checks every change live, keeps what works, undoes what does not). Old versions are kept so any change can be undone in one step.
+Growsta runs one loop every week: Watch (Search Console, Analytics, ads, enquiries, the live site and five competitors), Decide (the changes most likely to bring customers), Do (publishes after the owner approves), Check and learn (re-checks every change live, keeps what works, undoes what does not). Old versions are kept so any change can be undone in one step. Claims are checked before anything is published.
 
 ## Pricing (India, excluding GST)
 
-- Search pilot: ₹9,999 one time, 30 days.
+- 30-day search pilot: ₹9,999 one time.
 - Search plan (SEO, AEO, GEO): ₹14,999 per month.
-- Add-ons: Leads +₹7,999/month, Front desk +₹9,999/month, Ads +₹7,999/month (ad spend paid separately to Google).
-- Growth bundle (Search, Leads, Front desk): ₹27,999 per month.
-- Full team: ₹34,999 per month.
+- Growth plan (Search, Leads, Front desk, follow-ups): ₹27,999 per month.
+- Full team (everything, including Google Ads management): ₹34,999 per month. Ad spend is paid separately to Google.
+- Add-ons to the Search plan: Leads +₹7,999/month, Front desk +₹9,999/month, Ads +₹7,999/month.
 - UAE pricing in AED on request.
 
 ## Who it is for
 
-Clinics and healthcare, salons and spas, education and training, real estate, home services, professional services, manufacturers, showrooms and retail, gyms and wellness, restaurants and cafés. Best fit: businesses one to five years old that grow through word of mouth but are hard to find in search.
+Clinics and healthcare, salons and spas, education and training, real estate, home services, professional services, manufacturers, showrooms and retail, gyms and wellness, restaurants and cafés. Best fit: businesses one to five years old that grow through word of mouth but are hard to find in search, or that lose enquiries because nobody replies fast enough.
 
 ## Contact
 
