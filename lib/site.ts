@@ -50,26 +50,99 @@ export const ctas = {
     "Growsta AI team",
     `Hi Aditya, I'd like to see how the Growsta AI team would work for my business.${details}`,
   ),
-  pilot: makeCta(
-    "Growsta 30-day search pilot",
-    `Hi Aditya, I'm interested in the Growsta 30-day search pilot (₹9,999). What are the next steps?${details}`,
-  ),
+  pilot: (r: Region) =>
+    makeCta(
+      "Growsta 30-day search pilot",
+      `Hi Aditya, I'm interested in the Growsta 30-day search pilot (${money(r, "pilot")}, ${r.name} pricing). What are the next steps?${details}`,
+    ),
   question: makeCta("A question about Growsta", "Hi Aditya, I have a question about Growsta:\n\n"),
-  addOn: (name: string, price: string) =>
+  addOn: (r: Region, name: string, key: PriceKey) =>
     makeCta(
       `Growsta ${name} add-on`,
-      `Hi Aditya, I'm interested in adding ${name} (${price}) to the Growsta Search plan.${details}`,
+      `Hi Aditya, I'm interested in adding ${name} (+${money(r, key)} per month, ${r.name} pricing) to the Growsta Search plan.${details}`,
     ),
-  plan: (name: string, price: string, period: string) =>
+  plan: (r: Region, p: Plan) =>
     makeCta(
-      `Growsta ${name} plan`,
-      `Hi Aditya, I'm interested in the Growsta ${name} plan (${price} ${period}). Can we talk?${details}`,
+      `Growsta ${p.name} plan`,
+      `Hi Aditya, I'm interested in the Growsta ${p.name} plan (${money(r, p.id)} ${p.period}, ${r.name} pricing). Can we talk?${details}`,
     ),
 };
 
-export type Plan = {
+/* ---------------------------------------------------------------- Regions and prices */
+
+export type RegionId = "in" | "ae" | "au";
+export type PriceKey = "pilot" | "search" | "growth" | "full" | "leads" | "frontDesk" | "ads";
+
+export type Region = {
+  id: RegionId;
   name: string;
-  price: string;
+  /** How the region is named inside a sentence, e.g. "in the UAE". */
+  inName: string;
+  currency: "INR" | "AED" | "AUD";
+  /** Prefix shown before amounts, e.g. "₹", "AED ", "A$". */
+  symbol: string;
+  locale: string;
+  taxNote: string;
+  prices: Record<PriceKey, number>;
+  /** IANA time zones that pre-select this region for a first-time visitor. */
+  zones: RegExp;
+};
+
+export const regions: Region[] = [
+  {
+    id: "in",
+    name: "India",
+    inName: "in India",
+    currency: "INR",
+    symbol: "₹",
+    locale: "en-IN",
+    taxNote: "Prices in Indian rupees, excluding 18% GST.",
+    prices: { pilot: 9999, search: 14999, growth: 27999, full: 34999, leads: 7999, frontDesk: 9999, ads: 7999 },
+    zones: /^Asia\/(Kolkata|Calcutta)$/,
+  },
+  {
+    id: "ae",
+    name: "UAE",
+    inName: "in the UAE",
+    currency: "AED",
+    symbol: "AED ",
+    locale: "en-AE",
+    taxNote: "Prices in UAE dirhams, excluding 5% VAT. Monthly plans are founding rates, locked for 12 months.",
+    prices: { pilot: 2900, search: 3900, growth: 6900, full: 8900, leads: 1900, frontDesk: 2500, ads: 1900 },
+    zones: /^Asia\/(Dubai|Muscat)$/,
+  },
+  {
+    id: "au",
+    name: "Australia",
+    inName: "in Australia",
+    currency: "AUD",
+    symbol: "A$",
+    locale: "en-AU",
+    taxNote: "Prices in Australian dollars, excluding GST. Monthly plans are founding rates, locked for 12 months.",
+    prices: { pilot: 490, search: 990, growth: 1790, full: 2290, leads: 490, frontDesk: 690, ads: 490 },
+    zones: /^Australia\//,
+  },
+];
+
+export const defaultRegion = regions[0];
+
+export function regionById(id: string | null | undefined): Region | undefined {
+  return regions.find((r) => r.id === id);
+}
+
+/** Amount without the currency, grouped for the region: 27,999 / 6,900 / 1,790. */
+export function amount(region: Region, key: PriceKey): string {
+  return new Intl.NumberFormat(region.locale, { maximumFractionDigits: 0 }).format(region.prices[key]);
+}
+
+/** Amount with the currency, for sentences and messages: ₹27,999 / AED 6,900 / A$1,790. */
+export function money(region: Region, key: PriceKey): string {
+  return `${region.symbol}${amount(region, key)}`;
+}
+
+export type Plan = {
+  id: "search" | "growth" | "full";
+  name: string;
   period: string;
   blurb: string;
   features: string[];
@@ -79,14 +152,13 @@ export type Plan = {
 
 export const pilot = {
   name: "30-day search pilot",
-  price: "₹9,999",
   note: "One time. We fix and grow your search presence for 30 days so you can judge the work before any monthly plan.",
 };
 
 export const plans: Plan[] = [
   {
+    id: "search",
     name: "Search",
-    price: "₹14,999",
     period: "per month",
     blurb: "Get found on Google and named in AI answers.",
     features: [
@@ -99,8 +171,8 @@ export const plans: Plan[] = [
     cta: "Start with a free audit",
   },
   {
+    id: "growth",
     name: "Growth",
-    price: "₹27,999",
     period: "per month",
     blurb: "Get found, then answer and follow up every enquiry.",
     features: [
@@ -114,8 +186,8 @@ export const plans: Plan[] = [
     cta: "Get a free audit",
   },
   {
+    id: "full",
     name: "Full team",
-    price: "₹34,999",
     period: "per month",
     blurb: "Every agent working on one weekly plan.",
     features: [
@@ -128,10 +200,10 @@ export const plans: Plan[] = [
     cta: "Talk to us",
   },
 ];
-export const addOns = [
-  { name: "Leads", price: "+₹7,999 / month", note: "Capture, sort and instantly reply to every enquiry." },
-  { name: "Front desk", price: "+₹9,999 / month", note: "Answers booking and pricing questions, day and night." },
-  { name: "Ads", price: "+₹7,999 / month", note: "Google Ads campaigns, wasted spend cut every week." },
+export const addOns: { id: PriceKey; name: string; note: string }[] = [
+  { id: "leads", name: "Leads", note: "Capture, sort and instantly reply to every enquiry." },
+  { id: "frontDesk", name: "Front desk", note: "Answers booking and pricing questions, day and night." },
+  { id: "ads", name: "Ads", note: "Google Ads campaigns, wasted spend cut every week." },
 ];
 
 export type Faq = { q: string; a: string };
@@ -179,7 +251,12 @@ export const faqs: Faq[] = [
   },
   {
     q: "How much does Growsta cost?",
-    a: "In India, the 30-day search pilot is ₹9,999. Monthly plans are Search at ₹14,999, Growth (search, leads and front desk) at ₹27,999, and Full team (everything, including ads) at ₹34,999. Leads, Front desk and Ads can also be added one at a time. Ad spend is paid separately to Google. Ask us for UAE pricing in AED.",
+    a: `Prices are set for each region. ${regions
+      .map(
+        (r) =>
+          `${r.inName.charAt(0).toUpperCase()}${r.inName.slice(1)}: the 30-day search pilot is ${money(r, "pilot")}, then Search ${money(r, "search")}, Growth ${money(r, "growth")} or Full team ${money(r, "full")} a month.`,
+      )
+      .join(" ")} Growth covers search, leads and front desk. Full team adds Google Ads, reviews and re-booking. Leads, Front desk and Ads can also be added to Search one at a time. Prices exclude local tax, and ad spend is paid separately to Google.`,
   },
   {
     q: "Which businesses is Growsta for?",

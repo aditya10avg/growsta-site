@@ -2,12 +2,10 @@
 // Same geometry as app/icon.svg and LogoMark in components/ui.tsx.
 export function BrandMark({ size, rounded = true }: { size: number; rounded?: boolean }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32">
-      <rect width="32" height="32" rx={rounded ? 9 : 0} fill="#0b6b4f" />
-      <rect x="7" y="18" width="4.5" height="5" rx="1.6" fill="#ffffff" />
-      <rect x="13.75" y="14.5" width="4.5" height="8.5" rx="1.6" fill="#ffffff" />
-      <rect x="20.5" y="12" width="4.5" height="11" rx="1.6" fill="#ffffff" />
-      <path d="M22.75 3.9Q23.4 6.85 26.35 7.5Q23.4 8.15 22.75 11.1Q22.1 8.15 19.15 7.5Q22.1 6.85 22.75 3.9Z" fill="#63d3a6" />
+    <svg width={size} height={size} viewBox="0 0 40 40">
+      <rect width="40" height="40" rx={rounded ? 11 : 0} fill="#0b6b4f" />
+      <path d="M25.8 16.42A9.4 9.4 0 1 0 27.6 21.95H19.4" fill="none" stroke="#ffffff" strokeWidth="4.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M29.3 6.45Q30.02 9.83 33.4 10.55Q30.02 11.27 29.3 14.65Q28.58 11.27 25.2 10.55Q28.58 9.83 29.3 6.45Z" fill="#63d3a6" />
     </svg>
   );
 }

@@ -1,5 +1,7 @@
-import { addOns, ctas, faqs, pilot, plans, site } from "@/lib/site";
-import { ButtonLink, Check, Container, Cross, CtaButtons, Dash, Eyebrow, Icon, Logo, SectionHeading, WhatsAppIcon } from "@/components/ui";
+import { ctas, faqs, site } from "@/lib/site";
+import { PricingPlans } from "@/components/pricing";
+import { PilotPrice } from "@/components/region";
+import { ButtonLink, Check, Container, Cross, CtaButtons, Dash, Eyebrow, Icon, Logo, LogoMark, SectionHeading, WhatsAppIcon } from "@/components/ui";
 import { ChatThread, CountUp, Reveal, ScrollLine, Stagger, StaggerItem } from "@/components/motion";
 
 /* ---------------------------------------------------------------- Header */
@@ -156,7 +158,7 @@ export function Hero() {
       <Container className="pt-16 pb-20 text-center sm:pt-24 lg:pb-28">
         <p className="enter t-small inline-flex items-center gap-2 rounded-full bg-paper px-3.5 py-1.5 text-[13px] font-medium text-muted ring-1 ring-line">
           <span className="size-1.5 rounded-full bg-accent" />
-          Free audit in 3 working days · pilot from {pilot.price}
+          Free audit in 3 working days · pilot from <PilotPrice />
         </p>
         <h1
           className="enter t-display mx-auto mt-7 max-w-4xl text-[2.6rem] sm:text-6xl lg:text-[4.75rem]"
@@ -282,7 +284,7 @@ export function WhoFor() {
             id="who-title"
             eyebrow="Who it's for"
             title="Built for owner-led businesses that live on enquiries."
-            lead="If a new customer usually starts with a search, a call or a WhatsApp message, Growsta is built for you. We work with businesses in India and the UAE."
+            lead="If a new customer usually starts with a search, a call or a WhatsApp message, Growsta is built for you. We work with businesses in India, the UAE and Australia."
           />
         </Reveal>
 
@@ -720,84 +722,10 @@ export function Pricing() {
           align="center"
           eyebrow="Pricing"
           title="Start with one agent. Add the team when it works."
-          lead="Prices for India, excluding GST. Serving the UAE? Ask us for pricing in AED."
+          lead="One product, priced for where you do business. Pick your region to see prices in your currency."
         />
 
-        <div className="mx-auto mt-14 flex max-w-5xl flex-col gap-5 rounded-[var(--radius-md)] bg-accent-soft p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
-          <div>
-            <p className="text-[13px] font-semibold text-accent-deep">Not sure yet?</p>
-            <p className="t-h3 mt-1 text-[1.375rem]">
-              {pilot.name}: <span className="num">{pilot.price}</span>
-            </p>
-            <p className="mt-1 max-w-2xl text-[15px] text-muted">{pilot.note}</p>
-          </div>
-          <CtaButtons cta={ctas.pilot} label="Ask about the pilot" className="shrink-0 sm:items-end" />
-        </div>
-
-        <Stagger className="mx-auto mt-6 grid max-w-5xl gap-4 lg:grid-cols-3">
-          {plans.map((p) => (
-            <StaggerItem
-              as="article"
-              key={p.name}
-              className={`lift flex flex-col rounded-[var(--radius-lg)] p-8 ${
-                p.featured ? "bg-night text-white shadow-[var(--shadow-float)]" : "bg-surface"
-              }`}
-            >
-              <div className="flex items-center justify-between">
-                <h3 className="t-h3 text-[1.125rem]">{p.name}</h3>
-                {p.featured ? (
-                  <span className="rounded-full bg-signal px-3 py-1 text-[12px] font-semibold text-night">Recommended</span>
-                ) : null}
-              </div>
-              <p className={`mt-2 text-[15px] ${p.featured ? "text-night-muted" : "text-muted"}`}>{p.blurb}</p>
-              <p className="mt-8 flex items-baseline gap-2">
-                <span className="num text-[2.75rem] font-semibold tracking-[-0.035em]">{p.price}</span>
-                <span className={`text-[14px] ${p.featured ? "text-night-muted" : "text-muted"}`}>{p.period}</span>
-              </p>
-              <ul className={`mt-8 flex-1 space-y-3.5 border-t pt-7 ${p.featured ? "border-night-line" : "border-line"}`}>
-                {p.features.map((f) => (
-                  <li key={f} className="flex gap-3 text-[15px] leading-snug">
-                    <Check className={p.featured ? "text-signal" : "text-accent"} />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <CtaButtons
-                cta={ctas.plan(p.name, p.price, p.period)}
-                label={p.cta}
-                variant={p.featured ? "onDark" : "primary"}
-                className="mt-9"
-                full
-              />
-            </StaggerItem>
-          ))}
-        </Stagger>
-
-        <div className="mx-auto mt-6 max-w-5xl rounded-[var(--radius-lg)] p-8 ring-1 ring-line sm:p-10">
-          <h3 className="t-h3 text-[1.25rem]">Or add one agent at a time to Search</h3>
-          <dl className="mt-7 grid gap-8 sm:grid-cols-3">
-            {addOns.map((a) => (
-              <div key={a.name}>
-                <dt className="font-semibold">{a.name}</dt>
-                <dd className="num mt-1 text-[14px] font-semibold text-accent">{a.price}</dd>
-                <dd className="mt-2 text-[14px] leading-relaxed text-muted">{a.note}</dd>
-                <dd className="mt-3">
-                  <a
-                    href={ctas.addOn(a.name, a.price).whatsapp}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="draw inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink"
-                  >
-                    <WhatsAppIcon className="size-4 text-accent" /> Ask about {a.name}
-                  </a>
-                  <a href={ctas.addOn(a.name, a.price).email} className="draw ml-3 text-[13px] text-muted hover:text-ink">
-                    or email
-                  </a>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        <PricingPlans />
       </Container>
     </section>
   );
@@ -860,12 +788,7 @@ export function FinalCta() {
   return (
     <section aria-labelledby="cta-title" className="bg-paper px-5 py-24 sm:px-8 sm:py-32">
       <Reveal className="relative mx-auto max-w-[1160px] overflow-hidden rounded-[2rem] bg-night text-white">
-        <svg aria-hidden="true" viewBox="0 0 32 32" className="pointer-events-none absolute -right-16 -bottom-20 size-[420px] opacity-[0.06]">
-          <rect x="7" y="18" width="4.5" height="5" rx="1.6" fill="#ffffff" />
-          <rect x="13.75" y="14.5" width="4.5" height="8.5" rx="1.6" fill="#ffffff" />
-          <rect x="20.5" y="12" width="4.5" height="11" rx="1.6" fill="#ffffff" />
-          <path d="M22.75 3.9Q23.4 6.85 26.35 7.5Q23.4 8.15 22.75 11.1Q22.1 8.15 19.15 7.5Q22.1 6.85 22.75 3.9Z" fill="#63d3a6" />
-        </svg>
+        <LogoMark tile={false} className="mark-ambient pointer-events-none absolute -right-16 -bottom-24 size-[440px] text-white opacity-[0.07]" />
         <div className="relative grid gap-12 p-9 sm:p-14 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:p-16">
           <div>
             <Eyebrow tone="dark">Free audit</Eyebrow>

@@ -216,50 +216,77 @@ export function Icon({ name, className = "size-6" }: { name: string; className?:
 
 /* ---------------------------------------------------------------- Brand */
 
-// The mark: three rising bars, the tallest ending in a four-point star ("grow" + "sta(r)").
-// Kept on a 32px grid so it stays crisp at favicon size. The same geometry is in app/icon.svg.
-export const markPaths = {
-  bars: [
-    { x: 7, y: 18, h: 5 },
-    { x: 13.75, y: 14.5, h: 8.5 },
-    { x: 20.5, y: 12, h: 11 },
-  ],
-  star: "M22.75 3.9Q23.4 6.85 26.35 7.5Q23.4 8.15 22.75 11.1Q22.1 8.15 19.15 7.5Q22.1 6.85 22.75 3.9Z",
+// The mark: a G drawn as one stroke, with a growth spark in its opening ("G" + "sta(r)").
+// 40-unit grid, same geometry in app/icon.svg, lib/brand-image.tsx and public/brand/.
+export const mark = {
+  g: "M25.8 16.42A9.4 9.4 0 1 0 27.6 21.95H19.4",
+  star: "M29.3 6.45Q30.02 9.83 33.4 10.55Q30.02 11.27 29.3 14.65Q28.58 11.27 25.2 10.55Q28.58 9.83 29.3 6.45Z",
+  stroke: 4.4,
 };
 
-export function LogoMark({ className = "size-8", animated = false }: { className?: string; animated?: boolean }) {
+/**
+ * The tile mark. `animated` plays the build once: tile settles, the G draws,
+ * the spark pops and glints. Hovering the logo makes the spark turn.
+ */
+export function LogoMark({
+  className = "size-8",
+  animated = false,
+  tile = true,
+}: {
+  className?: string;
+  animated?: boolean;
+  tile?: boolean;
+}) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 32 32" className={`${animated ? "mark-animated" : ""} ${className}`}>
-      <rect width="32" height="32" rx="9" fill="#0b6b4f" />
-      {markPaths.bars.map((b, i) => (
-        <rect
-          key={b.x}
-          className="mark-bar"
-          style={{ animationDelay: `${120 + i * 110}ms` }}
-          x={b.x}
-          y={b.y}
-          width="4.5"
-          height={b.h}
-          rx="1.6"
-          fill="#ffffff"
-        />
-      ))}
-      <path className="mark-star" d={markPaths.star} fill="#63d3a6" />
+    <svg aria-hidden="true" viewBox="0 0 40 40" className={`overflow-visible ${animated ? "mark-animated" : ""} ${className}`}>
+      {tile ? <rect className="mark-tile" width="40" height="40" rx="11" fill="#0b6b4f" /> : null}
+      <path
+        className="mark-g"
+        d={mark.g}
+        pathLength={1}
+        fill="none"
+        stroke={tile ? "#ffffff" : "currentColor"}
+        strokeWidth={mark.stroke}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle className="mark-glint" cx="29.3" cy="10.55" r="4.1" fill="none" stroke="#63d3a6" strokeWidth="1" />
+      <path className="mark-star" d={mark.star} fill={tile ? "#63d3a6" : "var(--color-accent)"} />
     </svg>
   );
 }
 
-export function Logo({ tone = "light", animated = false }: { tone?: "light" | "dark"; animated?: boolean }) {
+export function Logo({
+  tone = "light",
+  animated = false,
+  size = "md",
+}: {
+  tone?: "light" | "dark";
+  animated?: boolean;
+  size?: "md" | "lg";
+}) {
+  const letters = ["G", "r", "o", "w", "s", "t", "a"];
   return (
-    <span className={`group/logo inline-flex items-center gap-2.5 ${tone === "dark" ? "text-white" : "text-ink"}`}>
-      <LogoMark animated={animated} className="size-8 transition-transform duration-300 group-hover/logo:-rotate-6" />
-      <span className="text-[1.25rem] font-semibold tracking-[-0.03em]">
-        Grow<span className={tone === "dark" ? "text-signal" : "text-accent"}>sta</span>
+    <span className={`group/logo inline-flex items-center ${size === "lg" ? "gap-3.5" : "gap-2.5"} ${tone === "dark" ? "text-white" : "text-ink"}`}>
+      <LogoMark animated={animated} className={size === "lg" ? "size-14" : "size-8"} />
+      <span
+        className={`${animated ? "word-animated" : ""} font-semibold tracking-[-0.035em] ${size === "lg" ? "text-[2.25rem]" : "text-[1.25rem]"}`}
+        aria-label="Growsta"
+      >
+        {letters.map((l, i) => (
+          <span
+            key={i}
+            aria-hidden="true"
+            className={`word-letter inline-block ${i >= 4 ? (tone === "dark" ? "text-signal" : "text-accent") : ""}`}
+            style={{ animationDelay: `${560 + i * 38}ms` }}
+          >
+            {l}
+          </span>
+        ))}
       </span>
     </span>
   );
 }
-
 /* ---------------------------------------------------------------- Calls to action */
 
 export function WhatsAppIcon({ className = "size-[18px]" }: { className?: string }) {

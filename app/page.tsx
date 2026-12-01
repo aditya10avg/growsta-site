@@ -1,4 +1,4 @@
-import { addOns, faqs, pilot, plans, site } from "@/lib/site";
+import { addOns, faqs, pilot, plans, regions, site } from "@/lib/site";
 import {
   Compare,
   Faq,
@@ -15,10 +15,6 @@ import {
   Week,
   WhoFor,
 } from "@/components/sections";
-
-function priceNumber(p: string) {
-  return p.replace(/[^\d]/g, "");
-}
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -61,24 +57,23 @@ const jsonLd = {
       audience: { "@type": "BusinessAudience", audienceType: "Owner-led small and mid-sized businesses that depend on enquiries and bookings: clinics and healthcare, salons and wellness, education, real estate, home services, professional services and manufacturers" },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Growsta plans (India)",
-        itemListElement: [
-          { "@type": "Offer", name: pilot.name, description: pilot.note, price: priceNumber(pilot.price), priceCurrency: "INR" },
-          ...plans.map((p) => ({
+        name: "Growsta plans",
+        itemListElement: regions.map((r) => ({
+          "@type": "OfferCatalog",
+          name: `Growsta plans (${r.name}, ${r.currency})`,
+          itemListElement: [
+            { name: pilot.name, description: pilot.note, key: "pilot" as const },
+            ...plans.map((p) => ({ name: `${p.name} plan`, description: p.blurb, key: p.id })),
+            ...addOns.map((a) => ({ name: `${a.name} add-on`, description: a.note, key: a.id })),
+          ].map((o) => ({
             "@type": "Offer",
-            name: p.name,
-            description: p.blurb,
-            price: priceNumber(p.price),
-            priceCurrency: "INR",
+            name: o.name,
+            description: o.description,
+            price: String(r.prices[o.key]),
+            priceCurrency: r.currency,
+            eligibleRegion: { "@type": "Country", name: r.id === "ae" ? "United Arab Emirates" : r.name },
           })),
-          ...addOns.map((a) => ({
-            "@type": "Offer",
-            name: a.name,
-            description: a.note,
-            price: priceNumber(a.price),
-            priceCurrency: "INR",
-          })),
-        ],
+        })),
       },
     },
     {
