@@ -13,6 +13,10 @@ export const site = {
   description:
     "Growsta is an AI-native growth team for small businesses. It gets you found on Google and in ChatGPT, runs your Google Ads, answers every enquiry in minutes, follows up until the sale and brings customers back. A real person approves every public action.",
   email: "adityavg1005@gmail.com",
+  // WhatsApp inbound: digits only for wa.me, pretty form for display.
+  whatsapp: "918767057291",
+  phone: "+91 87670 57291",
+  phoneE164: "+918767057291",
   founder: {
     name: "Aditya Gayakwad",
     linkedin: "https://www.linkedin.com/in/aditya-gayakwad-ba993026a/",
@@ -20,11 +24,48 @@ export const site = {
   areaServed: ["India", "United Arab Emirates", "Australia"],
 };
 
-export const auditMailto = `mailto:${site.email}?subject=${encodeURIComponent(
-  "Free Growsta audit",
-)}&body=${encodeURIComponent(
-  "Hi Aditya,\n\nPlease run a free audit for my business.\n\nWebsite:\nBusiness type:\nCity:\nPhone or WhatsApp:\n\nThanks",
-)}`;
+// Every call to action opens WhatsApp with a message written for that spot,
+// and offers the same message by email for people without WhatsApp.
+export type Cta = { whatsapp: string; email: string };
+
+function makeCta(subject: string, message: string): Cta {
+  return {
+    whatsapp: `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`,
+    email: `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`,
+  };
+}
+
+const details = "\n\nWebsite:\nBusiness type:\nCity:";
+
+export const ctas = {
+  audit: makeCta(
+    "Free Growsta audit",
+    `Hi Aditya, I found Growsta online. Please run a free audit for my business.${details}`,
+  ),
+  fit: makeCta(
+    "Is Growsta a fit for my business?",
+    `Hi Aditya, I'd like to check whether Growsta is a fit for my business.${details}`,
+  ),
+  team: makeCta(
+    "Growsta AI team",
+    `Hi Aditya, I'd like to see how the Growsta AI team would work for my business.${details}`,
+  ),
+  pilot: makeCta(
+    "Growsta 30-day search pilot",
+    `Hi Aditya, I'm interested in the Growsta 30-day search pilot (₹9,999). What are the next steps?${details}`,
+  ),
+  question: makeCta("A question about Growsta", "Hi Aditya, I have a question about Growsta:\n\n"),
+  addOn: (name: string, price: string) =>
+    makeCta(
+      `Growsta ${name} add-on`,
+      `Hi Aditya, I'm interested in adding ${name} (${price}) to the Growsta Search plan.${details}`,
+    ),
+  plan: (name: string, price: string, period: string) =>
+    makeCta(
+      `Growsta ${name} plan`,
+      `Hi Aditya, I'm interested in the Growsta ${name} plan (${price} ${period}). Can we talk?${details}`,
+    ),
+};
 
 export type Plan = {
   name: string;

@@ -1,5 +1,6 @@
-import { addOns, auditMailto, faqs, pilot, plans, site } from "@/lib/site";
-import { Arrow, ButtonLink, Check, Container, Cross, Dash, Eyebrow, Icon, Logo, SectionHeading } from "@/components/ui";
+import { addOns, ctas, faqs, pilot, plans, site } from "@/lib/site";
+import { ButtonLink, Check, Container, Cross, CtaButtons, Dash, Eyebrow, Icon, Logo, SectionHeading, WhatsAppIcon } from "@/components/ui";
+import { ChatThread, CountUp, Reveal, ScrollLine, Stagger, StaggerItem } from "@/components/motion";
 
 /* ---------------------------------------------------------------- Header */
 
@@ -15,7 +16,7 @@ export function Header() {
     <header className="glass sticky top-0 z-40 border-b border-line/60">
       <Container className="flex h-16 items-center justify-between gap-6">
         <a href="#top" aria-label="Growsta home" className="press">
-          <Logo />
+          <Logo animated />
         </a>
         <nav aria-label="Main" className="hidden md:block">
           <ul className="flex items-center gap-7 text-[14px] font-medium text-muted">
@@ -28,7 +29,8 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        <ButtonLink href={auditMailto} className="min-h-10 px-5 text-[14px]">
+        <ButtonLink href={ctas.audit.whatsapp} external className="min-h-10 px-5 text-[14px]">
+          <WhatsAppIcon className="size-4 text-signal" />
           Get a free audit
         </ButtonLink>
       </Container>
@@ -53,9 +55,9 @@ function Workspace() {
     { tag: "Follow-up", t: "Send a reminder to 6 people who asked about price", d: "Written from your price list, not invented" },
   ];
   const stats = [
-    { k: "New enquiries", v: "23" },
-    { k: "Replied in 5 min", v: "23 of 23" },
-    { k: "Booked", v: "9" },
+    { k: "New enquiries", n: 23, suffix: "" },
+    { k: "Replied in 5 min", n: 23, suffix: " of 23" },
+    { k: "Booked", n: 9, suffix: "" },
   ];
   return (
     <div
@@ -99,9 +101,9 @@ function Workspace() {
             <p className="t-h3 text-[17px]">Waiting for your approval</p>
             <p className="text-[12px] text-muted">3 actions</p>
           </div>
-          <ul className="mt-4 space-y-2.5">
+          <Stagger as="ul" className="mt-4 space-y-2.5">
             {actions.map((a) => (
-              <li key={a.t} className="flex items-start gap-3 rounded-[var(--radius-sm)] border border-line p-3.5">
+              <StaggerItem as="li" key={a.t} className="flex items-start gap-3 rounded-[var(--radius-sm)] border border-line p-3.5">
                 <span className="mt-0.5 shrink-0 rounded-md bg-accent-soft px-2 py-0.5 text-[11px] font-semibold text-accent-deep">
                   {a.tag}
                 </span>
@@ -112,14 +114,16 @@ function Workspace() {
                 <span className="hidden shrink-0 rounded-full bg-ink px-3 py-1 text-[12px] font-semibold text-white sm:inline">
                   Approve
                 </span>
-              </li>
+              </StaggerItem>
             ))}
-          </ul>
+          </Stagger>
           <dl className="mt-5 grid grid-cols-3 gap-2.5">
             {stats.map((s) => (
               <div key={s.k} className="rounded-[var(--radius-sm)] bg-surface p-3">
                 <dt className="text-[11px] text-muted">{s.k}</dt>
-                <dd className="num mt-1 text-[18px] font-semibold tracking-[-0.02em]">{s.v}</dd>
+                <dd className="mt-1 text-[18px] font-semibold tracking-[-0.02em]">
+                  <CountUp to={s.n} suffix={s.suffix} />
+                </dd>
               </div>
             ))}
           </dl>
@@ -128,18 +132,18 @@ function Workspace() {
         {/* enquiry thread */}
         <div className="hidden border-l border-line bg-surface/50 p-5 lg:block">
           <p className="text-[11px] font-semibold text-muted">New enquiry · Tue 21:14</p>
-          <div className="mt-3 space-y-2 text-[13px] leading-snug">
-            <p className="max-w-[90%] rounded-2xl rounded-bl-md bg-paper px-3 py-2 ring-1 ring-line">
-              Hi, do you have a slot this week for knee pain? What does it cost?
-            </p>
-            <p className="ml-auto max-w-[90%] rounded-2xl rounded-br-md bg-ink px-3 py-2 text-white">
-              Yes. First visit is ₹800. Thursday 6 PM or Friday 11 AM?
-            </p>
-            <p className="max-w-[90%] rounded-2xl rounded-bl-md bg-paper px-3 py-2 ring-1 ring-line">Thursday 6 works.</p>
-          </div>
-          <p className="mt-4 flex items-center gap-2 text-[12px] font-semibold text-accent-deep">
-            <Check className="size-4 text-accent" /> Booked · replied in 2 min
-          </p>
+          <ChatThread
+            bubbles={[
+              { from: "them", text: "Hi, do you have a slot this week for knee pain? What does it cost?" },
+              { from: "us", text: "Yes. First visit is ₹800. Thursday 6 PM or Friday 11 AM?" },
+              { from: "them", text: "Thursday 6 works." },
+            ]}
+            done={
+              <p className="mt-2 flex items-center gap-2 text-[12px] font-semibold text-accent-deep">
+                <Check className="size-4 text-accent" /> Booked · replied in 2 min
+              </p>
+            }
+          />
         </div>
       </div>
     </div>
@@ -168,12 +172,10 @@ export function Hero() {
           customers back. A real person approves everything public.
         </p>
         <div
-          className="enter mt-9 flex flex-col justify-center gap-3 sm:flex-row"
+          className="enter mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:items-start"
           style={{ ["--d" as string]: "180ms" }}
         >
-          <ButtonLink href={auditMailto}>
-            Get a free audit <Arrow className="size-4 transition-transform group-hover:translate-x-0.5" />
-          </ButtonLink>
+          <CtaButtons cta={ctas.audit} label="Get a free audit on WhatsApp" align="center" />
           <ButtonLink href="#who" variant="secondary">
             See who it&apos;s for
           </ButtonLink>
@@ -190,28 +192,35 @@ export function Hero() {
 
 export function Pains() {
   const pains = [
-    { icon: "search", t: "Customers search. They find your competitor.", d: "Google and ChatGPT show other names before yours, so the buyer never hears of you." },
-    { icon: "target", t: "Ads spend money on the wrong searches.", d: "Nobody checks which clicks became customers, so the same waste repeats every month." },
-    { icon: "inbox", t: "Enquiries wait until morning.", d: "A lead that waits a few hours has often already booked with whoever replied first." },
-    { icon: "chat", t: "Nobody follows up.", d: "People who asked about price and went quiet are never contacted again." },
-    { icon: "heart", t: "Happy customers never come back.", d: "No review request, no reminder, no reason to return. Every month starts from zero." },
-    { icon: "chart", t: "Five vendors, no clear answer.", d: "An SEO agency, an ads freelancer and a receptionist, and nobody can say what brought the last customer." },
+    { icon: "search", stage: "Search", t: "They find your competitor.", d: "Google and ChatGPT name someone else first." },
+    { icon: "target", stage: "Ads", t: "Ads pay for the wrong clicks.", d: "Nobody checks which clicks became customers." },
+    { icon: "inbox", stage: "Enquiry", t: "Enquiries wait until morning.", d: "By then they booked whoever replied first." },
+    { icon: "chat", stage: "Follow-up", t: "Nobody follows up.", d: "“How much?” and then silence, forever." },
+    { icon: "heart", stage: "Repeat", t: "Customers never come back.", d: "No review ask, no reminder, no return visit." },
+    { icon: "chart", stage: "Reporting", t: "Nobody knows what worked.", d: "Five vendors, and no answer to “where did this customer come from?”" },
   ];
   return (
     <section aria-labelledby="pains-title" className="bg-paper">
       <Container className="py-24 sm:py-32">
-        <SectionHeading id="pains-title" eyebrow="Sound familiar?" title="Customers slip away at every step." />
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {pains.map((p) => (
-            <div key={p.t} className="rounded-[var(--radius-md)] bg-surface p-7 sm:p-8">
-              <span className="grid size-10 place-items-center rounded-full bg-paper text-ink ring-1 ring-line">
-                <Icon name={p.icon} className="size-5" />
-              </span>
-              <h3 className="t-h3 mt-6 text-[1.25rem]">{p.t}</h3>
-              <p className="mt-2.5 text-[15px] leading-relaxed text-muted">{p.d}</p>
-            </div>
+        <Reveal>
+          <SectionHeading id="pains-title" eyebrow="Sound familiar?" title="Customers slip away at every step." />
+        </Reveal>
+        <Stagger className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {pains.map((p, i) => (
+            <StaggerItem key={p.t} className="lift group relative overflow-hidden rounded-[var(--radius-md)] bg-surface p-7 sm:p-8">
+              <div className="flex items-center justify-between">
+                <span className="grid size-12 place-items-center rounded-2xl bg-paper text-accent ring-1 ring-line transition-transform duration-300 group-hover:scale-110">
+                  <Icon name={p.icon} className="size-6" />
+                </span>
+                <span className="rounded-full bg-paper px-2.5 py-1 text-[12px] font-semibold text-muted ring-1 ring-line">
+                  <span className="num">0{i + 1}</span> · {p.stage}
+                </span>
+              </div>
+              <h3 className="t-h3 mt-7 text-[1.25rem]">{p.t}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">{p.d}</p>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </Container>
     </section>
   );
@@ -268,14 +277,16 @@ export function WhoFor() {
   return (
     <section id="who" aria-labelledby="who-title" className="bg-surface">
       <Container className="py-24 sm:py-32">
-        <SectionHeading
-          id="who-title"
-          eyebrow="Who it's for"
-          title="Built for owner-led businesses that live on enquiries."
-          lead="If a new customer usually starts with a search, a call or a WhatsApp message, Growsta is built for you. We work with businesses in India and the UAE."
-        />
+        <Reveal>
+          <SectionHeading
+            id="who-title"
+            eyebrow="Who it's for"
+            title="Built for owner-led businesses that live on enquiries."
+            lead="If a new customer usually starts with a search, a call or a WhatsApp message, Growsta is built for you. We work with businesses in India and the UAE."
+          />
+        </Reveal>
 
-        <div className="mt-14 grid gap-4 lg:grid-cols-[1.35fr_1fr]">
+        <Reveal className="mt-14 grid gap-4 lg:grid-cols-[1.35fr_1fr]">
           <div className="rounded-[var(--radius-lg)] bg-paper p-8 ring-1 ring-line sm:p-10">
             <h3 className="t-h3 text-[1.375rem]">It is for you if</h3>
             <ul className="mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-2">
@@ -304,21 +315,22 @@ export function WhoFor() {
             <p className="mt-8 border-t border-line pt-6 text-[15px] leading-relaxed">
               Not sure? The free audit tells you honestly whether Growsta would pay for itself.
             </p>
+            <CtaButtons cta={ctas.fit} label="Check my fit on WhatsApp" variant="secondary" className="mt-5" />
           </div>
-        </div>
+        </Reveal>
 
         <h3 className="t-h3 mt-20 text-[1.5rem] sm:text-[1.75rem]">Why it works in your trade</h3>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <Stagger as="ul" className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {industries.map((i) => (
-            <li key={i.t} className="lift rounded-[var(--radius-md)] bg-paper p-7 ring-1 ring-line">
-              <span className="text-accent">
+            <StaggerItem as="li" key={i.t} className="lift group rounded-[var(--radius-md)] bg-paper p-7 ring-1 ring-line">
+              <span className="grid size-12 place-items-center rounded-2xl bg-accent-soft text-accent transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
                 <Icon name={i.icon} className="size-6" />
               </span>
               <p className="t-h3 mt-5 text-[1.125rem]">{i.t}</p>
               <p className="mt-2 text-[15px] leading-relaxed text-muted">{i.d}</p>
-            </li>
+            </StaggerItem>
           ))}
-        </ul>
+        </Stagger>
         <p className="mt-6 text-[14px] text-muted">
           Also a fit for gyms, showrooms, restaurants and cafés, and other businesses that depend on local or online
           enquiries.
@@ -338,31 +350,89 @@ export function HowItWorks() {
     { n: "Check and learn", icon: "chart", d: "Matches every action to enquiries and sales, keeps what works and undoes what does not." },
   ];
   return (
-    <section id="how" aria-labelledby="how-title" className="bg-night text-white">
+    <section id="how" aria-labelledby="how-title" className="overflow-hidden bg-night text-white">
       <Container className="py-24 sm:py-32">
-        <SectionHeading
-          id="how-title"
-          tone="dark"
-          eyebrow="How it works"
-          title="One loop, every week, for as long as you grow."
-          lead="Growsta does not hand you a one-time report. It runs the same four steps on a schedule, like a team that never takes a week off."
-        />
-        <ol className="mt-16 grid gap-px overflow-hidden rounded-[var(--radius-lg)] bg-night-line md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid items-center gap-14 lg:grid-cols-[1fr_480px]">
+          <Reveal>
+            <SectionHeading
+              id="how-title"
+              tone="dark"
+              eyebrow="How it works"
+              title="One loop, every week, for as long as you grow."
+              lead="Growsta does not hand you a one-time report. It runs the same four steps on a schedule, like a team that never takes a week off."
+            />
+          </Reveal>
+          <Reveal delay={0.15} className="mx-auto w-full max-w-[480px]">
+            <LoopDiagram labels={steps.map((s) => s.n)} />
+          </Reveal>
+        </div>
+        <Stagger as="ol" className="mt-16 grid gap-px overflow-hidden rounded-[var(--radius-lg)] bg-night-line md:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
-            <li key={s.n} className="bg-night-2 p-8">
+            <StaggerItem as="li" key={s.n} className="group bg-night-2 p-8 transition-colors duration-300 hover:bg-[#1d2321]">
               <div className="flex items-center justify-between">
-                <span className="grid size-11 place-items-center rounded-full bg-white/10 text-signal">
+                <span className="grid size-11 place-items-center rounded-full bg-white/10 text-signal transition-transform duration-300 group-hover:scale-110">
                   <Icon name={s.icon} className="size-5" />
                 </span>
                 <span className="num text-[13px] font-semibold text-night-muted">0{i + 1}</span>
               </div>
               <h3 className="t-h3 mt-8 text-[1.375rem]">{s.n}</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-night-muted">{s.d}</p>
-            </li>
+            </StaggerItem>
           ))}
-        </ol>
+        </Stagger>
       </Container>
     </section>
+  );
+}
+
+function LoopDiagram({ labels }: { labels: string[] }) {
+  // Four nodes on a ring at 12, 3, 6 and 9 o'clock; a signal dot orbits through them.
+  const pos = [
+    { x: 200, y: 40, anchor: "middle" as const, dy: -34 },
+    { x: 360, y: 200, anchor: "start" as const, dy: 6 },
+    { x: 200, y: 360, anchor: "middle" as const, dy: 50 },
+    { x: 40, y: 200, anchor: "end" as const, dy: 6 },
+  ];
+  return (
+    <svg viewBox="-190 -50 780 500" className="w-full" role="img" aria-label="The weekly loop: Watch, Decide, Do, Check and learn, then repeat.">
+      <defs>
+        <radialGradient id="loop-glow">
+          <stop offset="0%" stopColor="#63d3a6" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#63d3a6" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <circle cx="200" cy="200" r="190" fill="url(#loop-glow)" />
+      <circle cx="200" cy="200" r="160" fill="none" stroke="#2a302e" strokeWidth="2" />
+      <circle cx="200" cy="200" r="160" fill="none" stroke="#63d3a6" strokeWidth="2" strokeDasharray="4 10" opacity="0.5" />
+      {pos.map((p, i) => (
+        <g key={labels[i]}>
+          <circle cx={p.x} cy={p.y} r="22" fill="#171b1a" stroke="#63d3a6" strokeWidth="2" />
+          <text x={p.x} y={p.y + 5} textAnchor="middle" fill="#ffffff" fontSize="18" fontWeight="600">
+            {i + 1}
+          </text>
+          <text
+            x={p.anchor === "start" ? p.x + 34 : p.anchor === "end" ? p.x - 34 : p.x}
+            y={p.y + p.dy}
+            textAnchor={p.anchor}
+            fill="#a3aaa7"
+            fontSize="24"
+            fontWeight="600"
+          >
+            {labels[i]}
+          </text>
+        </g>
+      ))}
+      <g className="orbit">
+        <circle cx="313" cy="87" r="13" fill="#63d3a6" opacity="0.2" />
+        <circle cx="313" cy="87" r="6.5" fill="#63d3a6" />
+      </g>
+      <text x="200" y="192" textAnchor="middle" fill="#ffffff" fontSize="38" fontWeight="700" letterSpacing="-1.2">
+        Every week
+      </text>
+      <text x="200" y="222" textAnchor="middle" fill="#a3aaa7" fontSize="20">
+        on a fixed schedule
+      </text>
+    </svg>
   );
 }
 
@@ -414,17 +484,30 @@ export function Modules() {
   return (
     <section id="team" aria-labelledby="team-title" className="bg-paper">
       <Container className="py-24 sm:py-32">
-        <SectionHeading
-          id="team-title"
-          eyebrow="The team"
-          title="One AI team for the whole path to a sale."
-          lead="Each agent owns one step. They pass every customer along to the next, so nothing falls between vendors. Start with search and switch the rest on as results show."
-        />
-        <ol className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+        <Reveal>
+          <SectionHeading
+            id="team-title"
+            eyebrow="The team"
+            title="One AI team for the whole path to a sale."
+            lead="Each agent owns one step and passes the customer to the next. Start with search and switch the rest on as results show."
+          />
+        </Reveal>
+        <div aria-hidden="true" className="relative mt-14 hidden h-10 lg:block">
+          <div className="absolute inset-x-[10%] top-1/2 h-px -translate-y-1/2 bg-line" />
+          <div className="absolute inset-x-[10%] top-1/2 -translate-y-1/2">
+            <span className="flow-dot absolute top-0 -mt-[7px] -ml-[7px] block size-3.5 rounded-full bg-accent shadow-[0_0_0_6px_rgb(11_107_79/0.15)]" />
+          </div>
+          <div className="absolute inset-x-[calc(10%-6px)] top-1/2 flex -translate-y-1/2 justify-between">
+            {stages.map((s) => (
+              <span key={s.stage} className="size-3 rounded-full border-2 border-accent bg-paper" />
+            ))}
+          </div>
+        </div>
+        <Stagger as="ol" className="mt-6 grid gap-4 md:grid-cols-2 lg:mt-4 lg:grid-cols-5">
           {stages.map((s, i) => (
-            <li key={s.stage} className="lift flex flex-col rounded-[var(--radius-md)] bg-surface p-6">
+            <StaggerItem as="li" key={s.stage} className="lift group flex flex-col rounded-[var(--radius-md)] bg-surface p-6">
               <div className="flex items-center justify-between">
-                <span className="grid size-10 place-items-center rounded-full bg-paper text-accent ring-1 ring-line">
+                <span className="grid size-11 place-items-center rounded-2xl bg-paper text-accent ring-1 ring-line transition-transform duration-300 group-hover:scale-110">
                   <Icon name={s.icon} className="size-5" />
                 </span>
                 <span className="num text-[13px] font-semibold text-muted">0{i + 1}</span>
@@ -443,10 +526,10 @@ export function Modules() {
               <p className="mt-6 rounded-full bg-paper px-3 py-1.5 text-center text-[12px] font-semibold ring-1 ring-line">
                 {s.status}
               </p>
-            </li>
+            </StaggerItem>
           ))}
-        </ol>
-        <div className="mt-4 grid gap-6 rounded-[var(--radius-md)] bg-night p-8 text-white sm:p-10 lg:grid-cols-[auto_1fr_auto] lg:items-center">
+        </Stagger>
+        <Reveal className="mt-4 grid gap-6 rounded-[var(--radius-md)] bg-night p-8 text-white sm:p-10 lg:grid-cols-[auto_1fr_auto] lg:items-center">
           <span className="grid size-12 place-items-center rounded-full bg-white/10 text-signal">
             <Icon name="user" />
           </span>
@@ -457,8 +540,11 @@ export function Modules() {
               action, and sends you a one-page Monday report: what changed, what it brought in, what is next.
             </p>
           </div>
-          <p className="text-[14px] font-semibold text-signal">Monday report in every plan</p>
-        </div>
+          <div className="flex flex-col gap-3 lg:items-end">
+            <p className="text-[14px] font-semibold text-signal">Monday report in every plan</p>
+            <CtaButtons cta={ctas.team} label="See it for my business" variant="onDark" className="lg:items-end" />
+          </div>
+        </Reveal>
       </Container>
     </section>
   );
@@ -488,17 +574,25 @@ export function Week() {
             lead="This is a normal week with the full team switched on. You spend a few minutes of it, approving and reading one report."
           />
         </div>
-        <ol className="overflow-hidden rounded-[var(--radius-lg)] bg-paper ring-1 ring-line">
-          {days.map((d) => (
-            <li key={d.time + d.t} className="grid gap-1 border-b border-line p-6 last:border-0 sm:grid-cols-[130px_1fr] sm:gap-6">
-              <p className="num pt-0.5 text-[13px] font-semibold text-accent">{d.time}</p>
-              <div>
-                <h3 className="t-h3 text-[1.0625rem]">{d.t}</h3>
-                <p className="mt-1 text-[15px] leading-relaxed text-muted">{d.d}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <div className="relative overflow-hidden rounded-[var(--radius-lg)] bg-paper ring-1 ring-line">
+          <ScrollLine className="left-[29px] my-8 sm:left-[33px]" />
+          <Stagger as="ol">
+            {days.map((d) => (
+              <StaggerItem
+                as="li"
+                key={d.time + d.t}
+                className="relative grid gap-1 border-b border-line py-6 pr-6 pl-14 last:border-0 sm:grid-cols-[130px_1fr] sm:gap-6 sm:pl-16"
+              >
+                <span aria-hidden="true" className="absolute top-[30px] left-6 size-3 rounded-full border-2 border-accent bg-paper sm:left-7" />
+                <p className="num pt-0.5 text-[13px] font-semibold text-accent">{d.time}</p>
+                <div>
+                  <h3 className="t-h3 text-[1.0625rem]">{d.t}</h3>
+                  <p className="mt-1 text-[15px] leading-relaxed text-muted">{d.d}</p>
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </div>
       </Container>
     </section>
   );
@@ -538,7 +632,7 @@ export function Compare() {
           title="Why not just hire an agency, or use ChatGPT?"
           lead="ChatGPT can write a page. An agency can run your SEO or your ads. Neither answers your enquiries at midnight or follows them to a sale."
         />
-        <div className="relative mt-14 overflow-x-auto rounded-[var(--radius-lg)] ring-1 ring-line">
+        <Reveal className="relative mt-14 overflow-x-auto rounded-[var(--radius-lg)] ring-1 ring-line">
           <table className="w-full min-w-[680px] text-left">
             <caption className="sr-only">Growsta compared with a typical agency and using ChatGPT yourself</caption>
             <thead>
@@ -572,7 +666,7 @@ export function Compare() {
               ))}
             </tbody>
           </table>
-        </div>
+        </Reveal>
       </Container>
     </section>
   );
@@ -599,17 +693,17 @@ export function Trust() {
             lead="Nothing reaches your customers or your website without rules you set and a yes from you."
           />
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <Stagger className="grid gap-4 sm:grid-cols-2">
           {items.map((i) => (
-            <div key={i.t} className="rounded-[var(--radius-md)] bg-paper p-7 ring-1 ring-line last:sm:col-span-2">
-              <span className="text-accent">
+            <StaggerItem key={i.t} className="lift group rounded-[var(--radius-md)] bg-paper p-7 ring-1 ring-line last:sm:col-span-2">
+              <span className="grid size-12 place-items-center rounded-2xl bg-accent-soft text-accent transition-transform duration-300 group-hover:scale-110">
                 <Icon name={i.icon} className="size-6" />
               </span>
               <h3 className="t-h3 mt-5 text-[1.0625rem]">{i.t}</h3>
               <p className="mt-2 text-[14px] leading-relaxed text-muted">{i.d}</p>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </Container>
     </section>
   );
@@ -637,16 +731,15 @@ export function Pricing() {
             </p>
             <p className="mt-1 max-w-2xl text-[15px] text-muted">{pilot.note}</p>
           </div>
-          <ButtonLink href={auditMailto} variant="primary" className="shrink-0">
-            Ask about the pilot
-          </ButtonLink>
+          <CtaButtons cta={ctas.pilot} label="Ask about the pilot" className="shrink-0 sm:items-end" />
         </div>
 
-        <div className="mx-auto mt-6 grid max-w-5xl gap-4 lg:grid-cols-3">
+        <Stagger className="mx-auto mt-6 grid max-w-5xl gap-4 lg:grid-cols-3">
           {plans.map((p) => (
-            <article
+            <StaggerItem
+              as="article"
               key={p.name}
-              className={`flex flex-col rounded-[var(--radius-lg)] p-8 ${
+              className={`lift flex flex-col rounded-[var(--radius-lg)] p-8 ${
                 p.featured ? "bg-night text-white shadow-[var(--shadow-float)]" : "bg-surface"
               }`}
             >
@@ -669,12 +762,16 @@ export function Pricing() {
                   </li>
                 ))}
               </ul>
-              <ButtonLink href={auditMailto} variant={p.featured ? "onDark" : "primary"} className="mt-9 w-full">
-                {p.cta}
-              </ButtonLink>
-            </article>
+              <CtaButtons
+                cta={ctas.plan(p.name, p.price, p.period)}
+                label={p.cta}
+                variant={p.featured ? "onDark" : "primary"}
+                className="mt-9"
+                full
+              />
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
 
         <div className="mx-auto mt-6 max-w-5xl rounded-[var(--radius-lg)] p-8 ring-1 ring-line sm:p-10">
           <h3 className="t-h3 text-[1.25rem]">Or add one agent at a time to Search</h3>
@@ -684,6 +781,19 @@ export function Pricing() {
                 <dt className="font-semibold">{a.name}</dt>
                 <dd className="num mt-1 text-[14px] font-semibold text-accent">{a.price}</dd>
                 <dd className="mt-2 text-[14px] leading-relaxed text-muted">{a.note}</dd>
+                <dd className="mt-3">
+                  <a
+                    href={ctas.addOn(a.name, a.price).whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="draw inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink"
+                  >
+                    <WhatsAppIcon className="size-4 text-accent" /> Ask about {a.name}
+                  </a>
+                  <a href={ctas.addOn(a.name, a.price).email} className="draw ml-3 text-[13px] text-muted hover:text-ink">
+                    or email
+                  </a>
+                </dd>
               </div>
             ))}
           </dl>
@@ -706,8 +816,12 @@ export function Faq() {
             title="Straight answers."
             lead={
               <>
-                Something else on your mind? Email{" "}
-                <a href={`mailto:${site.email}`} className="draw font-semibold text-ink">
+                Something else on your mind? Message us on{" "}
+                <a href={ctas.question.whatsapp} target="_blank" rel="noopener noreferrer" className="draw font-semibold text-ink">
+                  WhatsApp
+                </a>{" "}
+                or email{" "}
+                <a href={ctas.question.email} className="draw font-semibold text-ink">
                   {site.email}
                 </a>
                 .
@@ -739,14 +853,20 @@ export function Faq() {
 
 export function FinalCta() {
   const steps = [
-    "Email us your website address",
+    "Message us your website on WhatsApp",
     "Get a free audit within 3 working days",
     "Start a 30-day pilot if it makes sense",
   ];
   return (
     <section aria-labelledby="cta-title" className="bg-paper px-5 py-24 sm:px-8 sm:py-32">
-      <div className="mx-auto max-w-[1160px] overflow-hidden rounded-[2rem] bg-night text-white">
-        <div className="grid gap-12 p-9 sm:p-14 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:p-16">
+      <Reveal className="relative mx-auto max-w-[1160px] overflow-hidden rounded-[2rem] bg-night text-white">
+        <svg aria-hidden="true" viewBox="0 0 32 32" className="pointer-events-none absolute -right-16 -bottom-20 size-[420px] opacity-[0.06]">
+          <rect x="7" y="18" width="4.5" height="5" rx="1.6" fill="#ffffff" />
+          <rect x="13.75" y="14.5" width="4.5" height="8.5" rx="1.6" fill="#ffffff" />
+          <rect x="20.5" y="12" width="4.5" height="11" rx="1.6" fill="#ffffff" />
+          <path d="M22.75 3.9Q23.4 6.85 26.35 7.5Q23.4 8.15 22.75 11.1Q22.1 8.15 19.15 7.5Q22.1 6.85 22.75 3.9Z" fill="#63d3a6" />
+        </svg>
+        <div className="relative grid gap-12 p-9 sm:p-14 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:p-16">
           <div>
             <Eyebrow tone="dark">Free audit</Eyebrow>
             <h2 id="cta-title" className="t-h2 mt-3 text-[2.25rem] sm:text-5xl">
@@ -756,23 +876,36 @@ export function FinalCta() {
               We check your website, Google presence, ads and what AI assistants say about you, and we test how fast
               an enquiry gets a reply. Then we show you the three changes that matter most. No obligation.
             </p>
-            <ButtonLink href={auditMailto} variant="onDark" className="mt-9">
-              Get a free audit <Arrow className="size-4 transition-transform group-hover:translate-x-0.5" />
-            </ButtonLink>
+            <CtaButtons cta={ctas.audit} label="Get a free audit on WhatsApp" variant="onDark" className="mt-9" />
           </div>
-          <ol className="space-y-3">
+          <Stagger as="ol" className="space-y-3">
             {steps.map((s, i) => (
-              <li key={s} className="flex items-center gap-4 rounded-[var(--radius-md)] bg-night-2 p-5 ring-1 ring-night-line">
+              <StaggerItem as="li" key={s} className="flex items-center gap-4 rounded-[var(--radius-md)] bg-night-2 p-5 ring-1 ring-night-line">
                 <span className="num grid size-9 shrink-0 place-items-center rounded-full bg-white/10 text-[15px] font-semibold text-signal">
                   {i + 1}
                 </span>
                 <span className="text-[15px] font-medium">{s}</span>
-              </li>
+              </StaggerItem>
             ))}
-          </ol>
+          </Stagger>
         </div>
-      </div>
+      </Reveal>
     </section>
+  );
+}
+
+export function FloatingWhatsApp() {
+  return (
+    <a
+      href={ctas.question.whatsapp}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Chat with Growsta on WhatsApp, ${site.phone}`}
+      className="float-in press fixed right-5 bottom-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#1f7a4d] px-4 py-3 text-[14px] font-semibold text-white shadow-[var(--shadow-float)] hover:bg-[#186640] sm:right-7 sm:bottom-7"
+    >
+      <WhatsAppIcon className="size-5" />
+      <span className="hidden sm:inline">Chat on WhatsApp</span>
+    </a>
   );
 }
 
@@ -802,7 +935,12 @@ export function Footer() {
           <div>
             <p className="font-semibold">Contact</p>
             <ul className="mt-3 space-y-2.5 text-muted">
-              <li><a className="draw hover:text-ink" href={`mailto:${site.email}`}>Email</a></li>
+              <li>
+                <a className="draw hover:text-ink" href={ctas.question.whatsapp} target="_blank" rel="noopener noreferrer">
+                  WhatsApp {site.phone}
+                </a>
+              </li>
+              <li><a className="draw break-all hover:text-ink" href={ctas.question.email}>{site.email}</a></li>
               <li>
                 <a className="draw hover:text-ink" href={site.founder.linkedin} rel="noopener" target="_blank">
                   LinkedIn

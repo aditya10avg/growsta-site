@@ -3,6 +3,7 @@ import {
   Compare,
   Faq,
   FinalCta,
+  FloatingWhatsApp,
   Footer,
   Header,
   Hero,
@@ -29,6 +30,14 @@ const jsonLd = {
       url: site.url,
       logo: `${site.url}/icon.svg`,
       email: site.email,
+      telephone: site.phoneE164,
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        telephone: site.phoneE164,
+        email: site.email,
+        availableLanguage: ["English"],
+      },
       founder: { "@type": "Person", name: site.founder.name, sameAs: [site.founder.linkedin] },
       areaServed: site.areaServed.map((name) => ({ "@type": "Country", name })),
     },
@@ -106,6 +115,7 @@ export default function Home() {
         <FinalCta />
       </main>
       <Footer />
+      <FloatingWhatsApp />
     </>
   );
 }

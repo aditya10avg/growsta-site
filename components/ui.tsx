@@ -60,11 +60,13 @@ export function ButtonLink({
   children,
   variant = "primary",
   className = "",
+  external = false,
 }: {
   href: string;
   children: ReactNode;
   variant?: "primary" | "secondary" | "onDark" | "ghostDark";
   className?: string;
+  external?: boolean;
 }) {
   const styles = {
     primary: "bg-ink text-white hover:bg-[#2a2b30]",
@@ -75,6 +77,7 @@ export function ButtonLink({
   return (
     <a
       href={href}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className={`press group inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold ${styles} ${className}`}
     >
       {children}
@@ -211,21 +214,95 @@ export function Icon({ name, className = "size-6" }: { name: string; className?:
   );
 }
 
-export function Logo({ tone = "light" }: { tone?: "light" | "dark" }) {
+/* ---------------------------------------------------------------- Brand */
+
+// The mark: three rising bars, the tallest ending in a four-point star ("grow" + "sta(r)").
+// Kept on a 32px grid so it stays crisp at favicon size. The same geometry is in app/icon.svg.
+export const markPaths = {
+  bars: [
+    { x: 7, y: 18, h: 5 },
+    { x: 13.75, y: 14.5, h: 8.5 },
+    { x: 20.5, y: 12, h: 11 },
+  ],
+  star: "M22.75 3.9Q23.4 6.85 26.35 7.5Q23.4 8.15 22.75 11.1Q22.1 8.15 19.15 7.5Q22.1 6.85 22.75 3.9Z",
+};
+
+export function LogoMark({ className = "size-8", animated = false }: { className?: string; animated?: boolean }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${tone === "dark" ? "text-white" : "text-ink"}`}>
-      <svg aria-hidden="true" viewBox="0 0 32 32" className="size-7">
-        <rect width="32" height="32" rx="8" fill={tone === "dark" ? "#ffffff" : "#111113"} />
-        <path
-          d="M8.5 21l4.75-5 3.75 3 6.5-8"
-          fill="none"
-          stroke={tone === "dark" ? "#0b6b4f" : "#63d3a6"}
-          strokeWidth="2.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+    <svg aria-hidden="true" viewBox="0 0 32 32" className={`${animated ? "mark-animated" : ""} ${className}`}>
+      <rect width="32" height="32" rx="9" fill="#0b6b4f" />
+      {markPaths.bars.map((b, i) => (
+        <rect
+          key={b.x}
+          className="mark-bar"
+          style={{ animationDelay: `${120 + i * 110}ms` }}
+          x={b.x}
+          y={b.y}
+          width="4.5"
+          height={b.h}
+          rx="1.6"
+          fill="#ffffff"
         />
-      </svg>
-      <span className="text-[1.2rem] font-semibold tracking-[-0.02em]">Growsta</span>
+      ))}
+      <path className="mark-star" d={markPaths.star} fill="#63d3a6" />
+    </svg>
+  );
+}
+
+export function Logo({ tone = "light", animated = false }: { tone?: "light" | "dark"; animated?: boolean }) {
+  return (
+    <span className={`group/logo inline-flex items-center gap-2.5 ${tone === "dark" ? "text-white" : "text-ink"}`}>
+      <LogoMark animated={animated} className="size-8 transition-transform duration-300 group-hover/logo:-rotate-6" />
+      <span className="text-[1.25rem] font-semibold tracking-[-0.03em]">
+        Grow<span className={tone === "dark" ? "text-signal" : "text-accent"}>sta</span>
+      </span>
     </span>
+  );
+}
+
+/* ---------------------------------------------------------------- Calls to action */
+
+export function WhatsAppIcon({ className = "size-[18px]" }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className={`shrink-0 ${className}`} fill="currentColor">
+      <path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.2-.2-.2-.4-.3z" />
+    </svg>
+  );
+}
+
+/** WhatsApp button with a written-for-this-spot message, plus an email fallback link. */
+export function CtaButtons({
+  cta,
+  label,
+  variant = "primary",
+  align = "start",
+  className = "",
+  fallback = true,
+  full = false,
+}: {
+  cta: { whatsapp: string; email: string };
+  label: ReactNode;
+  variant?: "primary" | "secondary" | "onDark";
+  align?: "start" | "center";
+  className?: string;
+  fallback?: boolean;
+  full?: boolean;
+}) {
+  const dark = variant === "onDark";
+  return (
+    <div className={`flex flex-col gap-2.5 ${align === "center" ? "items-center" : "items-start"} ${full ? "w-full" : ""} ${className}`}>
+      <ButtonLink href={cta.whatsapp} variant={variant} external className={full ? "w-full" : ""}>
+        <WhatsAppIcon className={`size-[18px] ${dark ? "text-accent" : variant === "primary" ? "text-signal" : "text-accent"}`} />
+        {label}
+      </ButtonLink>
+      {fallback ? (
+        <a
+          href={cta.email}
+          className={`draw text-[13px] font-medium ${dark ? "text-night-muted hover:text-white" : "text-muted hover:text-ink"} ${full ? "self-center" : ""}`}
+        >
+          No WhatsApp? Email us instead
+        </a>
+      ) : null}
+    </div>
   );
 }

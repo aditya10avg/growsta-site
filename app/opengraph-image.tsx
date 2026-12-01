@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { BrandMark } from "@/lib/brand-image";
 
 export const alt = "Growsta: an AI growth team for small businesses";
 export const size = { width: 1200, height: 630 };
@@ -19,17 +20,11 @@ export default function OpengraphImage() {
           padding: "72px 80px",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 34, fontWeight: 700 }}>
-          <div
-            style={{
-              width: 56,
-              height: 56,
-              borderRadius: 14,
-              background: "#63d3a6",
-              display: "flex",
-            }}
-          />
-          Growsta
+        <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 40, fontWeight: 700, letterSpacing: -1 }}>
+          <BrandMark size={64} />
+          <span style={{ display: "flex" }}>
+            Grow<span style={{ color: "#63d3a6" }}>sta</span>
+          </span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <div style={{ fontSize: 76, lineHeight: 1.05, fontWeight: 700, maxWidth: 980 }}>

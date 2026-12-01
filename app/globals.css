@@ -167,9 +167,128 @@ details[open] .faq-icon {
   animation: pulse 2.8s ease-in-out infinite;
 }
 
+/* Logo: bars grow up from the baseline, then the star pops in. Runs once. */
+.mark-bar,
+.mark-star {
+  transform-box: fill-box;
+}
+.mark-animated .mark-bar {
+  transform-origin: 50% 100%;
+  animation: bar-grow 620ms cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+}
+.mark-animated .mark-star {
+  transform-origin: 50% 50%;
+  animation: star-pop 700ms cubic-bezier(0.2, 0.9, 0.25, 1.3) 520ms both;
+}
+.group\/logo:hover .mark-star {
+  animation: star-spin 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes bar-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes star-pop {
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(-90deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes star-spin {
+  from {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(45deg) scale(1.25);
+  }
+  to {
+    transform: rotate(90deg) scale(1);
+  }
+}
+
+/* Chat typing indicator. */
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  30% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+.typing-dot {
+  animation: typing 1s ease-in-out infinite;
+}
+
+/* The weekly loop: a dot travels the ring. */
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.orbit {
+  transform-origin: 50% 50%;
+  transform-box: view-box;
+  animation: orbit 12s linear infinite;
+}
+
+/* A customer dot moving along the team pipeline. */
+@keyframes flow {
+  from {
+    left: 0%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  to {
+    left: 100%;
+    opacity: 0;
+  }
+}
+.flow-dot {
+  animation: flow 7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* Floating WhatsApp button slides in after a moment. */
+@keyframes float-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.float-in {
+  animation: float-in 500ms cubic-bezier(0.2, 0.9, 0.25, 1.2) 1.6s both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .mark-animated .mark-bar,
+  .mark-animated .mark-star,
+  .typing-dot,
+  .orbit,
+  .flow-dot,
+  .float-in {
+    animation: none !important;
   }
   .enter,
   .enter-frame {
