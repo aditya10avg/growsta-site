@@ -1,6 +1,6 @@
 # Growsta landing page
 
-Marketing site for Growsta, an AI-native growth team for small businesses. Next.js 16 (App Router), Tailwind CSS 4, fully static.
+Marketing Landing Page for Growsta, an AI-native growth team for small businesses. Next.js 16 (App Router), Tailwind CSS 4, fully static.
 
 ## Run locally
 
