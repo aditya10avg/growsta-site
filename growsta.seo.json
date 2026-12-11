@@ -1,1 +1,17 @@
+{
+  "version": 1,
+  "pages": {
+    "/": { "title": "…", "description": "…" }
+  }
+}
+// app/[...slug]/page.tsx (Next.js App Router)
+import seo from "@/growsta.seo.json";
+
+export async function generateMetadata({ params }) {
+  const path = "/" + ((await params).slug ?? []).join("/");
+  const page = seo.pages[path] ?? {};
+  return { title: page.title, description: page.description };
+}
+// Structured data: render page.jsonld in a
+// <script type="application/ld+json"> tag.
 
