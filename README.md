@@ -13,6 +13,7 @@ npm run build
 
 ## Deploy on Vercel
 
+
 1. In Vercel, choose **Add New > Project** and import this GitHub repo. The defaults (Next.js, `npm run build`) are correct.
 2. Optional: set `NEXT_PUBLIC_SITE_URL` to your final domain, for example `https://growsta.in`. Without it, the site uses Vercel's production domain for canonical URLs, the sitemap and social images.
 3. After the first deploy, add the domain in Search Console and submit `/sitemap.xml`.
