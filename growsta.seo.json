@@ -14,4 +14,3 @@ export async function generateMetadata({ params }) {
 }
 // Structured data: render page.jsonld in a
 // <script type="application/ld+json"> tag.
-
